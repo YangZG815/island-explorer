@@ -138,6 +138,50 @@ const IC={
  campfire(g){g.lineCap='round';g.strokeStyle='#7a4a1c';g.lineWidth=4.5;ln(g,5,27,27,22);ln(g,6,22,26,27);flame(g,16,19,1.2)},
  tent(g){g.fillStyle='#3aa5a0';g.beginPath();g.moveTo(2,27);g.lineTo(16,5);g.lineTo(30,27);g.closePath();g.fill();g.fillStyle='#f6ead4';g.beginPath();g.moveTo(16,5);g.lineTo(22,27);g.lineTo(30,27);g.closePath();g.fill();g.fillStyle='#2a6e6a';g.beginPath();g.moveTo(16,13);g.lineTo(21,27);g.lineTo(11,27);g.closePath();g.fill()},
  bundle(g){el(g,16,25,10,3,'rgba(0,0,0,.15)');el(g,16,19,9,8,'#d98c5f');g.fillStyle='#b8693c';g.fillRect(10,10,12,4);g.strokeStyle='#e8c07a';g.lineWidth=2;ln(g,11,12,21,12);el(g,16,12,2,2,'#e8c07a')}};
+/* ---------- round 2 art ---------- */
+Object.assign(IC,{
+ crab(g){g.strokeStyle='#d8532e';g.lineWidth=2;g.lineCap='round';for(const s of[-1,1])for(let k=0;k<3;k++)ln(g,16+s*7,17+k*2,16+s*(12+k),20+k*3);el(g,16,18,9,6.5,'#e8623a');el(g,8,11,3.6,3,'#f07a4a');el(g,24,11,3.6,3,'#f07a4a');ln(g,13,13,13,9);ln(g,19,13,19,9);el(g,13,8,1.8,1.8,'#fff');el(g,19,8,1.8,1.8,'#fff');el(g,13,8,.9,.9,'#222');el(g,19,8,.9,.9,'#222')},
+ roastcrab(g){IC.crab(g);g.strokeStyle='#8a2e12';g.lineWidth=1.4;ln(g,11,18,21,18)},
+ clam(g){g.fillStyle='#e8d3b0';g.beginPath();g.arc(16,22,11,Math.PI,0);g.closePath();g.fill();g.strokeStyle='#b8976a';g.lineWidth=1.2;for(const a of[-.9,-.45,0,.45,.9])ln(g,16,22,16+Math.sin(a)*11,22-Math.cos(a)*11);g.fillStyle='#f6ead4';g.fillRect(4,22,24,3)},
+ roastclam(g){IC.clam(g);el(g,16,21,7,3,'#f2b24a');el(g,16,20,3,1.5,'#7fae4a')},
+ seaweed(g){g.strokeStyle='#2f7d4a';g.lineWidth=3.2;g.lineCap='round';for(const[x,o]of[[10,0],[16,1],[22,0]]){g.beginPath();g.moveTo(x,28);g.bezierCurveTo(x-5,22,x+5,16,x-2+o,5);g.stroke()}g.strokeStyle='#4aa866';g.lineWidth=1.2;g.beginPath();g.moveTo(16,27);g.bezierCurveTo(12,21,20,15,16,6);g.stroke()},
+ seaweedmilk(g){IC.pot(g);el(g,16,14,9,3,'#4f9a55');for(const x of[12,19])el(g,x,13.5,2,1,'#8fd18a')},
+ coconut(g){el(g,16,18,10,10,'#7a4a26');el(g,16,18,8.5,8.5,'#8d5a30');for(const[x,y]of[[13,15],[18,15],[15.5,19]])el(g,x,y,1.3,1.3,'#3e2412');el(g,12,12,2.5,1.5,'rgba(255,255,255,.25)',-.6)},
+ rivfish(g){IC.fish(g,'#9db36a');g.fillStyle='#6f8446';for(const x of[12,16,20])el(g,x,13,1.2,1.2,'#6f8446')},
+ shrimp(g){g.strokeStyle='#f08a6a';g.lineWidth=5;g.lineCap='round';g.beginPath();g.arc(16,16,8,Math.PI*.9,Math.PI*2.1);g.stroke();g.strokeStyle='#f6b39a';g.lineWidth=1.5;g.beginPath();g.arc(16,16,8,Math.PI*1.1,Math.PI*1.9);g.stroke();g.fillStyle='#f08a6a';g.beginPath();g.moveTo(23,11);g.lineTo(29,7);g.lineTo(27,14);g.fill();el(g,9,10,1.4,1.4,'#222');g.strokeStyle='#f08a6a';g.lineWidth=1;ln(g,9,9,4,3);ln(g,10,8,8,2)},
+ goldmush(g){g.fillStyle='#f6ead4';g.beginPath();g.roundRect(13,16,7,11,3);g.fill();g.fillStyle='#f0c040';g.beginPath();g.arc(16.5,18,11,Math.PI,0);g.closePath();g.fill();el(g,16.5,9,3,2,'#f8dc80')},
+ whitemush(g){g.fillStyle='#f3efe4';g.beginPath();g.roundRect(12,16,9,11,4);g.fill();el(g,16.5,16,11,9,'#fbf8f0');el(g,16.5,17,11,3,'#e6e0d0');g.strokeStyle='#cfc6b4';g.lineWidth=1;g.beginPath();g.ellipse(16.5,16,11,9,0,Math.PI,0);g.stroke()},
+ wildberry(g){el(g,16,8,6,3,'#5a9a4a',-.4);for(const[x,y]of[[11,17],[17,15],[22,18],[14,23],[20,23]]){el(g,x,y,4,4,'#4a3a8a');el(g,x-1.2,y-1.2,1.2,1.2,'#9a8ad0')}},
+ honey(g){g.fillStyle='#e0a030';g.beginPath();g.roundRect(8,9,16,19,4);g.fill();g.fillStyle='#f2c14e';g.fillRect(6,7,20,4);g.fillStyle='#fff3c4';g.fillRect(11,13,10,10);g.fillStyle='#e0a030';for(let r=0;r<2;r++)for(let k=0;k<2;k++){g.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3,x=13.5+k*5+Math.cos(a)*2.2,y=16+r*4.5+Math.sin(a)*2.2;i?g.lineTo(x,y):g.moveTo(x,y)}g.fill()}},
+ wildveg(g){g.fillStyle='#5aa84a';for(const[dx,r]of[[-6,-.5],[0,0],[6,.5]]){g.beginPath();g.ellipse(16+dx,14,3.5,10,r,0,7);g.fill()}g.fillStyle='#8fd070';el(g,16,13,2.5,8,'#8fd070');g.fillStyle='#e8e0c0';g.fillRect(13,23,6,5)},
+ sweetpotato(g){el(g,16,18,12,6.5,'#b5623a',-.35);el(g,16,17,10,4.8,'#c9744a',-.35);el(g,8,22,2,1.5,'#8a4526');el(g,25,13,2,1.5,'#8a4526')},
+ roastpotato(g){el(g,16,18,12,6.5,'#8a4a24',-.35);g.fillStyle='#f2c878';g.beginPath();g.ellipse(16,16,8,3.5,-.35,0,7);g.fill();g.strokeStyle='#5a2e14';g.lineWidth=1.2;ln(g,9,22,23,13)},
+ rivgrill(g){IC.rivfish(g);g.strokeStyle='#5a3410';g.lineWidth=1.6;ln(g,13,10,15,22);ln(g,18,10,20,21)},
+ skewer(g){g.strokeStyle='#8a5a2b';g.lineWidth=2.2;ln(g,4,28,28,4);el(g,11,21,5.5,4.5,'#d8532e');el(g,17,15,5,4,'#f08a6a',-.7);el(g,23,9,5,4,'#e8623a');el(g,10,20,1.5,1.5,'#ffd0b0')},
+ vegsoup(g){IC.pot(g);el(g,16,14,9,3,'#d9b46a');el(g,13,13.5,2.5,1.5,'#6ab04c');el(g,19,14.5,2,1.3,'#e29b55')},
+ pot(g){g.fillStyle='#6f757c';g.beginPath();g.moveTo(6,12);g.lineTo(26,12);g.lineTo(24,27);g.quadraticCurveTo(16,30,8,27);g.closePath();g.fill();el(g,16,12,10.5,3.2,'#8d949b');el(g,16,12,8,2,'#3d4247');g.strokeStyle='#555b61';g.lineWidth=2;g.beginPath();g.arc(4.5,16,3,0,7);g.stroke();g.beginPath();g.arc(27.5,16,3,0,7);g.stroke()}});
+function drawPalm(o,tm){const x=o.x,y=o.y+12,sw=Math.sin(tm*1.3+o.v*6)*1.5;
+ if(o.cd>0&&o.hp<=0){}
+ shadow(x,y,9);ctx.strokeStyle='#a8794a';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+4,y-20,x+10+sw,y-38);ctx.stroke();
+ ctx.strokeStyle='#7a5230';ctx.lineWidth=1;for(let k=1;k<5;k++){const yy=y-k*7;ctx.beginPath();ctx.moveTo(x+k*1.4-3,yy);ctx.lineTo(x+k*1.4+3,yy-1);ctx.stroke()}
+ const cx=x+10+sw,cy=y-40;ctx.fillStyle='#3f9a4a';
+ for(let k=0;k<6;k++){const a=-Math.PI+k*Math.PI/5-.1;ctx.save();ctx.translate(cx,cy);ctx.rotate(a+(k>2?.0:0));ctx.beginPath();ctx.ellipse(11,0,13,3.6,0,0,7);ctx.fillStyle=k%2?'#3f9a4a':'#4caf57';ctx.fill();ctx.restore()}
+ if(o.cd<=0){for(const[dx,dy]of[[-4,3],[3,4],[0,7]])ell(cx+dx,cy+dy,3.6,3.6,'#7a4a26')}}
+function drawReef(o){const x=o.x,y=o.y+8,k=o.v;shadow(x,y+2,13);ell(x-2,y-5,12+k*2,8,'#6f7670');ell(x-4,y-8,7,4.5,'#8d948c');ell(x+6,y-2,5,3.5,'#5d645e');ell(x+3,y+1,4,2,'#7b827a');if(k>.5){ell(x-7,y-1,3,2,'#5f8a55');ell(x+7,y-6,2.5,1.6,'#6b9458')}}
+function drawHive(o,tm){const x=o.x,y=o.y;
+ if(o.tree===undefined)o.tree=1;
+ shadow(x,y+12,12);rr(x-3,y-6,6,19,2,'#8a5a2b');ell(x,y-18,16,14,'#3b7f45');ell(x-6,y-15,9,8,'#458f4d');
+ ctx.fillStyle='#e0a030';ctx.beginPath();ctx.moveTo(x-6,y-2);ctx.bezierCurveTo(x-8,y-14,x+8,y-14,x+6,y-2);ctx.closePath();ctx.fill();ctx.strokeStyle='#b87a1c';ctx.lineWidth=1.2;for(const yy of[-4,-8]){ctx.beginPath();ctx.moveTo(x-6.5,y+yy);ctx.quadraticCurveTo(x,y+yy+2,x+6.5,y+yy);ctx.stroke()}
+ if(o.cd<=0){ell(x,y-2,2,1.4,'#5a3410');for(let k=0;k<2;k++){const a=tm*2.2+k*3.1+o.v*5,bx=x+Math.cos(a)*15,by=y-8+Math.sin(a*1.3)*7;ell(bx,by,2.6,1.9,'#f2c14e');ctx.fillStyle='#3a2a20';ctx.fillRect(bx-.4,by-1.8,.8,3.6);ell(bx-1,by-2.4,1.6,.9,'rgba(255,255,255,.7)')}}}
+function drawClam(o,tm){const x=o.x,y=o.y;ell(x,y+3,10,5,'#dcc58c');for(let k=0;k<3;k++){const p=(tm*.7+k*.33+o.v)%1;ctx.strokeStyle=`rgba(255,255,255,${.8*(1-p)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x-5+k*5,y-2-p*8,1.5+p*3,0,7);ctx.stroke()}}
+function drawSeaweed(o,tm){const x=o.x,y=o.y;ctx.strokeStyle='#2f7d4a';ctx.lineWidth=3;ctx.lineCap='round';for(const[dx,p]of[[-6,0],[0,2],[6,4]]){const s=Math.sin(tm*1.6+p+o.v*6)*3;ctx.beginPath();ctx.moveTo(x+dx,y+8);ctx.bezierCurveTo(x+dx-5+s,y+2,x+dx+5+s,y-4,x+dx+s,y-11);ctx.stroke()}ctx.strokeStyle='rgba(120,200,120,.6)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,y+8);ctx.quadraticCurveTo(x+4,y,x+1,y-9);ctx.stroke()}
+function drawWildveg(o,tm){const x=o.x,y=o.y+6;shadow(x,y+2,7);ctx.fillStyle='#4f9e42';for(const[dx,r]of[[-5,-.5],[0,0],[5,.5]]){ctx.beginPath();ctx.ellipse(x+dx,y-7,3,9,r,0,7);ctx.fill()}ctx.fillStyle='#86cc6a';ctx.beginPath();ctx.ellipse(x,y-8,2,7,0,0,7);ctx.fill()}
+function drawSpot(o){const x=o.x,y=o.y+4;ell(x,y,11,6,'#9c7448');ell(x-2,y-2,7,3.5,'#b58a5a');ctx.strokeStyle='#6e8f3e';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+2,y-3);ctx.lineTo(x+4,y-9);ctx.lineTo(x+8,y-7);ctx.stroke()}
+function drawCrab(c,tm){const x=c.x,y=c.y+4,mv=c.mv||c.flee>0,w=mv?Math.sin(tm*16+c.ph)*1.5:0;shadow(x,y+3,9);
+ ctx.strokeStyle='#d8532e';ctx.lineWidth=1.8;ctx.lineCap='round';for(const s of[-1,1])for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(x+s*6,y-1+k*1.5);ctx.lineTo(x+s*(11+k),y+3+k*2+(k%2?w:-w));ctx.stroke()}
+ ell(x,y,8,5.5,'#e8623a');ell(x-8,y-6,3.2,2.6,'#f07a4a');ell(x+8,y-6,3.2,2.6,'#f07a4a');
+ ctx.strokeStyle='#e8623a';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x-3,y-4);ctx.lineTo(x-3,y-8);ctx.moveTo(x+3,y-4);ctx.lineTo(x+3,y-8);ctx.stroke();ctx.lineWidth=1;ell(x-3,y-8.5,1.7,1.7,'#fff');ell(x+3,y-8.5,1.7,1.7,'#fff');ell(x-3,y-8.5,.8,.8,'#222');ell(x+3,y-8.5,.8,.8,'#222')}
+const _lnOK=1;
 function icon(id){if(ICONS[id])return ICONS[id];const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');if(IC[id])IC[id](g);return ICONS[id]=c}
 function iconURL(id){return ICONURL[id]||(ICONURL[id]=icon(id).toDataURL())}
 
@@ -146,7 +190,7 @@ const DEEP=0,SHAL=1,SAND=2,GRASS=3,FOREST=4,ROCK=5,POND=6;
 const PAL=[['#2f7fc0','#2d7bbc','#3183c4'],['#63c4e0','#5fc0dc','#68c8e4'],['#f2dea4','#efdb9e','#f5e2ab'],['#80c76c','#7cc368','#84cb70'],['#5fae59','#5caa56','#63b25d'],['#a3a39b','#9f9f97','#a8a8a0'],['#58b6dc','#55b2d8','#5cbae0']];
 const MMC=[[47,127,192],[99,196,224],[242,222,164],[128,199,108],[95,174,89],[163,163,155],[88,182,220]];
 const isWater=t=>t<=1||t===6;
-let seed=1,ter=null,grid=null,objs=[],baseN=0,crits=[],expl=null,spawn={x:0,y:0},camp={x:0,y:0};
+let seed=1,ter=null,grid=null,objs=[],baseN=0,crits=[],crabs=[],expl=null,spawn={x:0,y:0},camp={x:0,y:0};
 const mm=document.createElement('canvas');mm.width=W;mm.height=H;const mmc=mm.getContext('2d');let mimg=null,mdirty=false;
 
 function addObj(t,tx,ty,o){const ob=Object.assign({t,tx,ty,x:tx*T+T/2,y:ty*T+T/2,cd:0,hp:3,sh:0,done:0,v:Math.random()},o||{});ob.x+=ob.ox||0;ob.y+=ob.oy||0;grid[ty*W+tx]=objs.length;objs.push(ob);return ob}
@@ -186,6 +230,7 @@ function gen(sd){
  if(rp){clearAround(rp[0],rp[1]);const o=grid[rp[1]*W+rp[0]];if(o>=0)objs[o].t='none';addObj('raft',rp[0],rp[1],{wx:rp[2],wy:rp[3]})}
  baseN=objs.length;
  for(let k=0,c=0;k<600&&c<16;k++){const x=(rng()*W)|0,y=(rng()*H)|0;if(reach[y*W+x]&&(ter[y*W+x]===GRASS||ter[y*W+x]===FOREST)&&grid[y*W+x]<0){crits.push({x:x*T+16,y:y*T+16,hx:x*T+16,hy:y*T+16,kind:c%3,tx:x*T+16,ty:y*T+16,t:rng()*3,face:1,hop:0,heart:0});c++}}
+ addFoods();baseN=objs.length;initCrabs();
  expl=new Uint8Array(W*H);mimg=mmc.createImageData(W,H);mdirty=true;
 }
 function revealAll(){for(let i=0;i<W*H;i++)if(expl[i])setMM(i)}
@@ -218,7 +263,7 @@ let cam={x:0,y:0},fts=[],flies=[],hudT=0,saveT=0,pTab='inv',panelOpen=false,mute
 const keys={},joy={x:0,y:0,id:null};
 const nm=k=>ITEM[k]||k;
 const has=(k,n)=>(P.inv[k]||0)>=(n||1);
-const give=(k,n)=>{P.inv[k]=(P.inv[k]||0)+n};
+let give=(k,n)=>{P.inv[k]=(P.inv[k]||0)+n};
 function take(k,n){P.inv[k]=(P.inv[k]||0)-n;if(P.inv[k]<=0)delete P.inv[k]}
 let toastTm=0;
 function say(s){const t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toastTm);toastTm=setTimeout(()=>t.style.opacity=0,2000)}
@@ -226,34 +271,135 @@ function floatText(x,y,s,c){fts.push({x,y,s,c:c||'#fff',t:0})}
 function darkness(t){return t<.55?0:t<.72?(t-.55)/.17:t<.90?1:1-(t-.9)/.1}
 const phase=()=>{const t=G.tod;return t<.5?'白天':t<.72?'黃昏':t<.9?'夜晚':'清晨'};
 
+/* ---------- round 2: food variety (habitats) ---------- */
+Object.assign(ITEM,{crab:'螃蟹',roastcrab:'烤螃蟹',clam:'蛤蜊',roastclam:'烤蛤蜊',seaweed:'海藻',seaweedmilk:'海藻湯',coconut:'椰子',fish:'海魚',rivfish:'溪魚',shrimp:'淡水蝦',goldmush:'蜜黃菇',whitemush:'雪球菇',wildberry:'野莓',honey:'蜂蜜',wildveg:'野菜',sweetpotato:'野生地瓜',roastpotato:'烤地瓜',rivgrill:'烤溪魚',skewer:'海鮮串燒',vegsoup:'野菜湯',pot:'石鍋'});
+IORDER.splice(0,IORDER.length,'axe','rod','pot','torch','branch','stone','wood','berry','wildberry','mushroom','goldmush','whitemush','wildveg','sweetpotato','coconut','honey','seaweed','clam','crab','fish','rivfish','shrimp','grilled','rivgrill','roastcrab','roastclam','roastpotato','roast','seaweedmilk','vegsoup','skewer');
+Object.assign(FOOD,{crab:[6,2],roastcrab:[30,10],clam:[5,1],roastclam:[22,6],seaweed:[4,2],seaweedmilk:[26,14],coconut:[6,25],fish:[8,0],rivfish:[8,0],shrimp:[6,2],goldmush:[9,2],whitemush:[8,3],wildberry:[7,1],honey:[14,18],wildveg:[6,2],sweetpotato:[10,3],roastpotato:[26,8],rivgrill:[36,14],skewer:[50,22],vegsoup:[32,16]});
+FOOD.grilled=[38,14];
+const POTR=['seaweedmilk','vegsoup'],RAWD=['crab','clam','fish','rivfish','shrimp'],POTATOK=['sweetpotato'];
+const POTNEED={seaweedmilk:2,vegsoup:1};
+RECIPES.push(
+ {id:'pot',need:{stone:4,branch:2},tool:1,d:'做湯用的鍋子；煮湯時要在營火旁'},
+ {id:'roastcrab',need:{crab:1},fire:1,d:'靠近營火烤，比生吃飽很多'},
+ {id:'roastclam',need:{clam:2},fire:1,d:'靠近營火烤'},
+ {id:'roastpotato',need:{sweetpotato:1},fire:1,d:'靠近營火烤，香甜鬆軟'},
+ {id:'rivgrill',need:{rivfish:1},fire:1,d:'靠近營火烤溪魚'},
+ {id:'seaweedmilk',need:{seaweed:2},fire:1,pot:1,d:'需要石鍋，在營火旁煮'},
+ {id:'vegsoup',need:{wildveg:2,mushroom:1},fire:1,pot:1,d:'需要石鍋，在營火旁煮'},
+ {id:'skewer',need:{crab:1,shrimp:1,branch:1},fire:1,d:'螃蟹和淡水蝦串在樹枝上烤'});
+RECIPES.find(r=>r.id==='grilled').d='靠近營火才能烤，用海魚';
+QUESTS.push({n:'（選擇）品嚐 5 種不同的食物',p:()=>tasted().length+'/5',ok:()=>tasted().length>=5});
+const CODEX=[
+ ['berry','草地的漿果叢','走近按「互動」採摘'],
+ ['wildberry','森林裡的漿果叢','走近按「互動」採摘'],
+ ['mushroom','草地、森林的地上','走近自動撿起'],
+ ['goldmush','森林的樹下、陰涼處','走近自動撿起'],
+ ['whitemush','森林的樹下、陰涼處','走近自動撿起'],
+ ['wildveg','草地','走近按「互動」採摘'],
+ ['sweetpotato','草地，土裡有小土丘','按「互動」挖出來'],
+ ['coconut','沙灘上的椰子樹','走近按「互動」搖下來'],
+ ['honey','森林樹洞裡的蜂巢','按「互動」取蜜；點著火把時蜜蜂比較安靜'],
+ ['crab','沙灘、礁岩，靠近水邊，夜晚較活躍','靠近後按「互動」抓住'],
+ ['clam','沙灘靠近海水的濕沙地，冒小泡泡的地方','按「互動」挖出來'],
+ ['seaweed','淺海，靠近礁岩','站在水邊按「互動」採集'],
+ ['fish','海、淺海','有釣竿，在海邊釣魚'],
+ ['rivfish','池塘、淡水','有釣竿，在池塘邊釣魚'],
+ ['shrimp','池塘、淡水','有釣竿，在池塘邊釣魚'],
+ ['roastcrab','烹飪','螃蟹 ×1，營火旁'],['roastclam','烹飪','蛤蜊 ×2，營火旁'],['roastpotato','烹飪','野生地瓜 ×1，營火旁'],
+ ['grilled','烹飪','海魚 ×1，營火旁'],['rivgrill','烹飪','溪魚 ×1，營火旁'],['roast','烹飪','漿果 ×2，營火旁'],
+ ['seaweedmilk','烹飪','海藻 ×2，石鍋＋營火'],['vegsoup','烹飪','野菜 ×2、蘑菇 ×1，石鍋＋營火'],['skewer','烹飪','螃蟹 ×1、淡水蝦 ×1、樹枝 ×1，營火旁']];
+function tasted(){return G.tasted||(G.tasted=[])}
+function codex(){return G.codex||(G.codex={})}
+function discover(k){if(FOOD[k]&&!codex()[k]){codex()[k]=1}}
+const _give=give;give=function(k,n){_give(k,n);discover(k)};
+const isNight=()=>darkness(G.tod)>.6;
+const rng2=s=>mulberry((seed^0x5bd1e995^Math.imul(s|0,2654435761))>>>0);
+function nearReef(x,y,r){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const o=grid[ny*W+nx];if(o>=0&&objs[o].t==='reef')return true}return false}
+function nearT(x,y,types,r){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;if(types.includes(ter[ny*W+nx]))return true}return false}
+function addFoods(){
+ const r2=mulberry(seed^0x51f0c0de),jit=()=>(r2()-.5)*12;
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x,t=ter[i];
+  if(isWater(t)){continue}
+  if(grid[i]>=0)continue;const r=r2();let ty=null;
+  if(t===SAND){const sea=nearT(x,y,[SHAL,DEEP],1);
+   if(r<.035)ty='palm';else if(sea&&r<.15)ty='clam'}
+  else if(t===GRASS){if(r<.03)ty='wildveg';else if(r<.055)ty='spot'}
+  else if(t===FOREST){if(r<.012)ty='hive'}
+  if(ty)addObj(ty,x,y,{v:r2(),ox:(ty==='palm'||ty==='hive')?0:jit(),oy:(ty==='palm'||ty==='hive')?0:jit()})}
+ // rocky shore patches: clusters of shore rocks on beach tiles beside the sea
+ const shore=[];for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){const i=y*W+x;if(ter[i]===SAND&&grid[i]<0&&nearT(x,y,[SHAL,DEEP],1))shore.push([x,y])}
+ const nReef=Math.min(shore.length,5+((r2()*3)|0));
+ for(let k=0;k<nReef&&shore.length;k++){const[cx,cy]=shore[(r2()*shore.length)|0];
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const x=cx+dx,y=cy+dy;if(x<1||y<1||x>=W-1||y>=H-1)continue;const i=y*W+x;
+   if(ter[i]===SAND&&grid[i]<0&&nearT(x,y,[SHAL,DEEP],2)&&r2()<.55)addObj('reef',x,y,{v:r2()})}}
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(ter[i]===SHAL&&grid[i]<0&&nearReef(x,y,3)&&r2()<.22)addObj('seaweed',x,y,{v:r2()})}
+ const sx=spawn.x/T|0,sy=spawn.y/T|0;
+ const near=(types,want,n,chk)=>{let c=0;for(let k=0;k<400&&c<n;k++){const a=r2()*6.283,rr=3+r2()*9,x=Math.round(sx+Math.cos(a)*rr),y=Math.round(sy+Math.sin(a)*rr);if(x>0&&y>0&&x<W-1&&y<H-1&&grid[y*W+x]<0&&types.includes(ter[y*W+x])&&(!chk||chk(x,y))){addObj(want,x,y,{v:r2()});c++}}};
+ near([SAND],'palm',2);near([GRASS],'wildveg',2);near([GRASS],'spot',2);
+}
+function initCrabs(){crabs.length=0;
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x,t=ter[i];
+  if((t!==SAND&&t!==ROCK)||!nearT(x,y,[SHAL,DEEP],2))continue;const reefy=nearReef(x,y,3);const h=hash(x,y,seed+31);if(h>=(reefy?.16:.055))continue;
+  const o=grid[i];if(o>=0&&['chest','raft','palm','tent','campfire'].includes(objs[o].t))continue;
+  const r=rng2(i);crabs.push({i,tx:x,ty:y,hx:x*T+16,hy:y*T+16,x:x*T+16,y:y*T+16,cd:0,t:r()*2,dx:1,mv:0,flee:0,ph:r()*6})}}
+function crabHome(c){c.x=c.hx;c.y=c.hy}
+function crabsUpdate(dt){const nt=isNight();
+ for(const c of crabs){if(c.cd>0){c.cd-=dt;continue}
+  if(Math.abs(c.x-P.x)>700||Math.abs(c.y-P.y)>700)continue;
+  const dp=Math.hypot(c.x-P.x,c.y-P.y);
+  let sp=nt?46:26;
+  if(dp<(nt?34:52)){c.flee=.6}
+  if(c.flee>0){c.flee-=dt;const a=Math.atan2(c.y-P.y,c.x-P.x);c.dx=Math.cos(a)>=0?1:-1;tryMove(c,Math.cos(a)*70*dt,Math.sin(a)*70*dt);c.mv=1;continue}
+  c.t-=dt;if(c.t<=0){c.t=(nt?.6:1.4)+Math.random()*(nt?1.6:3.2);c.dx=Math.random()<.5?-1:1;c.mv=Math.random()<(nt?.8:.45)?1:0}
+  if(c.mv){const nx=c.x+c.dx*sp*dt;if(crabOk(nx,c.y)&&Math.abs(nx-c.hx)<70)c.x=nx;else{c.dx*=-1;c.t=.3}}
+ }}
+function crabOk(x,y){const tx=Math.floor(x/T),ty=Math.floor(y/T);if(tx<0||ty<0||tx>=W||ty>=H)return false;const t=ter[ty*W+tx];if(isWater(t))return false;const o=grid[ty*W+tx];return !(o>=0&&blocks(objs[o]))}
+function tryMove(c,dx,dy){if(crabOk(c.x+dx,c.y))c.x+=dx;if(crabOk(c.x,c.y+dy))c.y+=dy}
+function nearCrab(x,y,r){let b=null,bd=r;for(const c of crabs){if(c.cd>0)continue;const d=Math.hypot(c.x-x,c.y-y);if(d<bd){bd=d;b=c}}return b}
+function catchCrab(c){if(P.stam<2){say('太累了，先休息一下');sfx.no();return}
+ P.stam-=1;const d=Math.hypot(c.x-P.x,c.y-P.y);
+ if(c.flee>0&&d>20){say('螃蟹跑掉了，慢慢靠近再試');sfx.no();return}
+ c.cd=isNight()?110:170;crabHome(c);give('crab',1);sfx.pick();floatText(c.x,c.y-16,'+1 螃蟹','#ffd0b0')}
+/* habitat-specific interactions */
+function mushKind(o){return ter[o.ty*W+o.tx]===FOREST?(o.v<.34?'mushroom':o.v<.67?'goldmush':'whitemush'):'mushroom'}
+function bushKind(o){return ter[o.ty*W+o.tx]===FOREST?'wildberry':'berry'}
+function fishCatch(f){const tx=Math.floor(f.x/T),ty=Math.floor(f.y/T),t=(tx>=0&&ty>=0&&tx<W&&ty<H)?ter[ty*W+tx]:SHAL;
+ if(t===POND)return Math.random()<.35?'shrimp':'rivfish';
+ return 'fish'}
+function waterKindLabel(){const w=waterAhead();if(!w)return'';const t=ter[Math.floor(w.y/T)*W+Math.floor(w.x/T)];return t===POND?'（池塘）':'（海）'}
+
 /* ---------- save / load ---------- */
 function save(){if(G.mode==='start')return;try{const os={};for(let i=0;i<baseN;i++){const o=objs[i];if(o.cd>0||o.done||o.hp!==3||o.t==='none')os[i]=[Math.round(o.cd),o.hp,o.done,o.t==='none'?1:0]}
  const placed=objs.slice(baseN).filter(o=>o.t!=='none').map(o=>({t:o.t,tx:o.tx,ty:o.ty,data:o.data,ox:o.ox,oy:o.oy}));
  const ex=[];for(let i=0;i<W*H;i++)ex.push(expl[i]?1:0);
- localStorage.setItem(SAVEKEY,JSON.stringify({v:1,seed,p:{x:Math.round(P.x),y:Math.round(P.y),fx:P.fx,fy:P.fy,hunger:P.hunger,stam:P.stam,inv:P.inv,torch:P.torch},G:{tod:G.tod,day:G.day,q:G.q,tut:G.tut,won:G.won},camp,os,placed,ex:ex.join('')}))}catch(e){}}
+ localStorage.setItem(SAVEKEY,JSON.stringify({v:1,seed,p:{x:Math.round(P.x),y:Math.round(P.y),fx:P.fx,fy:P.fy,hunger:P.hunger,stam:P.stam,inv:P.inv,torch:P.torch},G:{tod:G.tod,day:G.day,q:G.q,tut:G.tut,won:G.won},camp,os,placed,ex:ex.join(''),r2:{codex:G.codex||{},tasted:G.tasted||[],cd:crabs.map(c=>Math.round(Math.max(0,c.cd)))}}))}catch(e){}}
 function hasSave(){try{return!!localStorage.getItem(SAVEKEY)}catch(e){return false}}
 function load(){try{const s=JSON.parse(localStorage.getItem(SAVEKEY));if(!s||s.v!==1)return false;gen(s.seed);
  Object.assign(P,s.p);P.walked=0;Object.assign(G,s.G);camp=s.camp||spawn;
  for(const i in s.os){const o=objs[i],a=s.os[i];if(!o)continue;o.cd=a[0];o.hp=a[1];o.done=a[2];if(a[3])o.t='none'}
  for(const o of s.placed||[])addObj(o.t,o.tx,o.ty,{data:o.data,ox:o.ox,oy:o.oy});
- for(let i=0;i<W*H;i++)expl[i]=s.ex&&s.ex[i]==='1'?1:0;revealAll();return true}catch(e){return false}}
+ for(let i=0;i<W*H;i++)expl[i]=s.ex&&s.ex[i]==='1'?1:0;revealAll();
+  G.codex=(s.r2&&s.r2.codex)||{};G.tasted=(s.r2&&s.r2.tasted)||[];
+  if(s.r2&&s.r2.cd)s.r2.cd.forEach((v,i)=>{if(crabs[i])crabs[i].cd=v});
+  for(const k in P.inv)discover(k);return true}catch(e){return false}}
 function newGame(){gen((Math.random()*1e9)|0);P.x=spawn.x;P.y=spawn.y;P.fx=0;P.fy=1;P.hunger=100;P.stam=100;P.inv={};P.torch=0;P.walked=0;camp={x:spawn.x,y:spawn.y};
- G.tod=.05;G.day=1;G.time=0;G.q={camp:0,rod:0,cooked:0,chests:0,slept:0,raft:0};G.tut=0;G.tutT=0;G.won=false;G.fish=null;G.seenDark=false;G.seenHungry=false;reveal(spawn.x/T|0,spawn.y/T|0,8)}
+ G.codex={};G.tasted=[];G.tod=.05;G.day=1;G.time=0;G.q={camp:0,rod:0,cooked:0,chests:0,slept:0,raft:0};G.tut=0;G.tutT=0;G.won=false;G.fish=null;G.seenDark=false;G.seenHungry=false;reveal(spawn.x/T|0,spawn.y/T|0,8)}
 
 /* ---------- collision & interaction ---------- */
-function blocks(o){switch(o.t){case'tree':case'boulder':return o.cd<=0;case'chest':case'raft':case'campfire':case'tent':return true}return false}
+function blocks(o){switch(o.t){case'tree':case'boulder':return o.cd<=0;case'reef':case'palm':return o.hp>0||o.cd<=0;case'hive':case'chest':case'raft':case'campfire':case'tent':return true}return false}
 function solid(x,y){const tx=Math.floor(x/T),ty=Math.floor(y/T);if(tx<0||ty<0||tx>=W||ty>=H)return true;if(isWater(ter[ty*W+tx]))return true;const o=grid[ty*W+tx];return o>=0&&blocks(objs[o])}
 const hit=(x,y)=>solid(x-6,y-3)||solid(x+6,y-3)||solid(x-6,y+3)||solid(x+6,y+3);
 function nearFire(){for(const o of objs)if(o.t==='campfire'&&Math.hypot(o.x-P.x,o.y-P.y)<80)return true;return false}
-function usable(o){switch(o.t){case'tree':case'bush':case'boulder':return o.cd<=0;case'chest':return!o.done;case'raft':return!o.done;case'campfire':case'tent':return true}return false}
-function labelOf(o){switch(o.t){case'tree':return has('axe')?'砍樹':'樹（要石斧）';case'bush':return'採漿果';case'boulder':return'撿石頭';case'chest':return'開寶箱';case'raft':return'修木筏';case'campfire':return'烹飪';case'tent':return'睡覺'}return'互動'}
+function usable(o){if(['palm','clam','seaweed','wildveg','spot','hive'].includes(o.t))return o.cd<=0;switch(o.t){case'tree':case'bush':case'boulder':return o.cd<=0;case'chest':return!o.done;case'raft':return!o.done;case'campfire':case'tent':return true}return false}
+function labelOf(o){switch(o.t){case'palm':return o.fruit>0||o.fruit===undefined?'搖椰子':'椰子樹';case'clam':return'挖蛤蜊';case'seaweed':return'採海藻';case'wildveg':return'採野菜';case'spot':return'挖地瓜';case'hive':return'取蜂蜜';case'tree':return has('axe')?'砍樹':'樹（要石斧）';case'bush':return'採漿果';case'boulder':return'撿石頭';case'chest':return'開寶箱';case'raft':return'修木筏';case'campfire':return'烹飪';case'tent':return'睡覺'}return'互動'}
 function findTargets(x,y,r){const out=[],tx=Math.floor(x/T),ty=Math.floor(y/T);
  for(let yy=ty-2;yy<=ty+2;yy++)for(let xx=tx-2;xx<=tx+2;xx++){if(xx<0||yy<0||xx>=W||yy>=H)continue;const i=grid[yy*W+xx];if(i<0)continue;const o=objs[i];if(!usable(o))continue;const d=Math.hypot(o.x-x,o.y-y);if(d<r)out.push({o,d,label:labelOf(o)})}
  for(const c of crits){const d=Math.hypot(c.x-x,c.y-y);if(d<r*.8)out.push({c,d:d+4,label:'摸摸'})}
+ for(const c of crabs){if(c.cd>0)continue;const d=Math.hypot(c.x-x,c.y-y);if(d<40)out.push({crab:c,d,label:'抓螃蟹'})}
  return out.sort((a,b)=>a.d-b.d)}
 function waterAhead(){for(const d of[16,26,38]){const x=P.x+P.fx*d,y=P.y+P.fy*d,tx=Math.floor(x/T),ty=Math.floor(y/T);if(tx<0||ty<0||tx>=W||ty>=H)continue;if(isWater(ter[ty*W+tx]))return{x,y}}return null}
 function computeTarget(){if(G.fish){G.target={fish:1,label:'收竿'};return}const l=findTargets(P.x,P.y,46);if(l.length){G.target=l[0];return}
- if(has('rod')&&waterAhead()){G.target={fish:1,label:G.fish?'收竿':'釣魚'};return}G.target=null}
+ if(has('rod')&&waterAhead()){G.target={fish:1,label:'釣魚'+waterKindLabel()};return}G.target=null}
 
 function doAction(tg){
  if(G.mode!=='play'||G.acd>0)return;
@@ -261,6 +407,7 @@ function doAction(tg){
  tg=tg||G.target;if(!tg){if(has('rod')===false&&waterAhead())say('需要一根釣竿，打開背包合成看看');return}
  G.acd=.35;
  if(tg.fish){return cast()}
+ if(tg.crab){return catchCrab(tg.crab)}
  if(tg.c){const c=tg.c;c.heart=1.2;P.stam=Math.min(100,P.stam+2);floatText(c.x,c.y-20,'♥','#ff7a9a');sfx.heart();return}
  const o=tg.o;
  switch(o.t){
@@ -268,7 +415,13 @@ function doAction(tg){
    if(P.stam<4){say('太累了，先休息一下');sfx.no();return}
    o.hp--;o.sh=.3;P.stam-=3;sfx.chop();floatText(o.x,o.y-30,'咚！','#fff3c4');
    if(o.hp<=0){give('wood',2);give('branch',1);o.cd=320;o.hp=3;sfx.fell();floatText(P.x,P.y-30,'+2 木材 +1 樹枝','#ffe08a')}break;
-  case'bush':{const n=2+(o.v>.5?1:0);give('berry',n);o.cd=110;sfx.pick();floatText(P.x,P.y-30,'+'+n+' 漿果','#ffd0d8');break}
+  case'bush':{const n=2+(o.v>.5?1:0),k=bushKind(o);give(k,n);o.cd=k==='wildberry'?130:110;sfx.pick();floatText(P.x,P.y-30,'+'+n+' '+nm(k),'#ffd0d8');break}
+  case'palm':{if(o.fruit===undefined)o.fruit=2;if(o.fruit>0){o.fruit--;give('coconut',1);sfx.pick();floatText(P.x,P.y-34,'+1 椰子','#ffe6b0');if(o.fruit<=0)o.cd=200}else if(has('axe')){o.hp--;o.sh=.3;sfx.chop();if(o.hp<=0){give('wood',2);o.cd=320;o.hp=3;sfx.fell()}}else{say('椰子還沒長回來');sfx.no()}break}
+  case'clam':{const n=1+(o.v>.6?1:0);give('clam',n);o.cd=150;sfx.pick();floatText(P.x,P.y-30,'+'+n+' 蛤蜊','#ffe8d0');break}
+  case'seaweed':give('seaweed',2);o.cd=160;sfx.pick();floatText(P.x,P.y-30,'+2 海藻','#c8f0c0');break;
+  case'wildveg':give('wildveg',1+(o.v>.5?1:0));o.cd=140;sfx.pick();floatText(P.x,P.y-30,'+野菜','#d0f0b0');break;
+  case'spot':give('sweetpotato',1+(o.v>.5?1:0));o.cd=200;sfx.pick();noise(.2,.3,400,150);floatText(P.x,P.y-30,'+野生地瓜','#f0c890');break;
+  case'hive':{if(P.torch>0){give('honey',1+(o.v>.5?1:0));say('用煙讓蜜蜂安靜下來，拿到蜂蜜了！')}else{give('honey',1);P.stam=Math.max(1,P.stam-6);say('蜜蜂嗡嗡飛，被叮了一下（體力 -6）。點著火把會比較安全')}o.cd=260;sfx.pick();break}
   case'boulder':give('stone',2);o.cd=240;sfx.pick();floatText(P.x,P.y-30,'+2 石頭','#e0e6ec');break;
   case'chest':{o.done=1;const r=REW[G.q.chests%REW.length];G.q.chests++;const t=[];for(const k in r){give(k,r[k]);t.push(nm(k)+'×'+r[k])}sfx.chest();say('寶箱裡有：'+t.join('、')+'（'+G.q.chests+'/3）');if(G.q.chests>=3)setTimeout(()=>say('三個寶箱都找到了！'),2300);break}
   case'campfire':openPanel('craft');break;
@@ -280,7 +433,7 @@ function cast(){if(G.fish){return reel()}
  if(P.stam<3){say('太累了，先休息一下');sfx.no();return}
  const w=waterAhead();if(!w)return;P.stam-=2;sfx.splash();G.fish={ph:'wait',t:1.5+Math.random()*2.5,x:w.x,y:w.y,bt:0}}
 function reel(){const f=G.fish;if(!f)return;G.acd=.35;
- if(f.ph==='bite'){G.fish=null;if(Math.random()<.85){give('fish',1);sfx.pick();sfx.splash();say('釣到一條魚！');floatText(P.x,P.y-30,'+1 魚','#bfe6ff')}else say('魚跑掉了…')}
+ if(f.ph==='bite'){G.fish=null;if(Math.random()<.85){const k=fishCatch(f);give(k,1);sfx.pick();sfx.splash();say('釣到了：'+nm(k)+'！');floatText(P.x,P.y-30,'+1 '+nm(k),'#bfe6ff')}else say('魚跑掉了…')}
  else{G.fish=null;say('太早收竿了')}}
 function sleep(tent){transition('sleep','zzz…\n你在帳篷裡睡了一覺',()=>{G.tod=.02;G.day++;P.hunger=Math.max(5,P.hunger-12);P.stam=100;G.q.slept=1;camp={x:tent.x,y:tent.y+26};G.fish=null;save()},'天亮了，新的一天開始！');sfx.sleep()}
 function transition(kind,msg,fn,after){G.mode='trans';const f=$('fade');f.textContent=msg;f.style.whiteSpace='pre-line';f.style.opacity=1;
@@ -300,14 +453,15 @@ function placeAt(type){const dirs=[[P.fx,P.fy],[1,0],[-1,0],[0,1],[0,-1]];for(co
 function craft(id){const r=RECIPES.find(x=>x.id===id);if(!r)return;
  if(r.tool&&has(id)){say('你已經有了');sfx.no();return}
  if(!canCraft(r)){say('材料不夠');sfx.no();return}
- if(r.fire&&!nearFire()){say('要靠近營火才能烤');sfx.no();return}
+ if(r.fire&&!nearFire()){say('要靠近營火才能料理');sfx.no();return}
+ if(r.pot&&!has('pot')){say('需要石鍋才能煮湯');sfx.no();return}
  if(r.id==='tent'&&objs.some(o=>o.t==='tent')){say('一頂帳篷就夠了');sfx.no();return}
  if(r.place){if(!placeAt(id)){say('面前放不下，換個空地試試');sfx.no();return}closePanel()}
  for(const k in r.need)take(k,r.need[k]);
  if(r.place){if(id==='campfire'){G.q.camp=1;if(!objs.some(o=>o.t==='tent'))camp={x:P.x,y:P.y}}}else give(id,1);
  if(id==='rod')G.q.rod=1;if(id==='grilled')G.q.cooked=1;
  sfx.craft();say('做好了：'+(r.n||nm(id)));if(panelOpen)renderPanel()}
-function eat(k){const f=FOOD[k];if(!f||!has(k))return;if(P.hunger>=99&&P.stam>=99){say('現在不餓');return}take(k,1);P.hunger=Math.min(100,P.hunger+f[0]);P.stam=Math.min(100,P.stam+f[1]);sfx.eat();say('好吃！飽食 +'+f[0]+(f[1]?'、體力 +'+f[1]:''));renderPanel()}
+function eat(k){const f=FOOD[k];if(!f||!has(k))return;if(P.hunger>=99&&P.stam>=99){say('現在不餓');return}take(k,1);P.hunger=Math.min(100,P.hunger+f[0]);P.stam=Math.min(100,P.stam+f[1]);if(!tasted().includes(k))tasted().push(k);discover(k);sfx.eat();say('好吃！飽食 +'+f[0]+(f[1]?'、體力 +'+f[1]:''));renderPanel()}
 function lightTorch(){if(!has('torch'))return;if(P.torch>0){say('火把還亮著');return}take('torch',1);P.torch=100;sfx.craft();say('火把點燃了');renderPanel()}
 
 /* ---------- panel UI ---------- */
@@ -316,13 +470,15 @@ function closePanel(){if(!panelOpen)return;panelOpen=false;$('panel').classList.
 function togglePanel(){if(panelOpen)closePanel();else openPanel()}
 function need(r){return Object.keys(r.need).map(k=>`<span class="${has(k,r.need[k])?'okc':'need'}">${nm(k)} ${P.inv[k]||0}/${r.need[k]}</span>`).join('　')}
 function renderPanel(){if(!panelOpen)return;
- let h=`<div class="tabs"><button class="tab ${pTab==='inv'?'on':''}" data-t="inv">背包</button><button class="tab ${pTab==='craft'?'on':''}" data-t="craft">合成</button><button class="tab ${pTab==='quest'?'on':''}" data-t="quest">任務</button><button class="tab x" data-t="x">✕</button></div>`;
+ let h=`<div class="tabs"><button class="tab ${pTab==='inv'?'on':''}" data-t="inv">背包</button><button class="tab ${pTab==='craft'?'on':''}" data-t="craft">合成</button><button class="tab ${pTab==='quest'?'on':''}" data-t="quest">任務</button><button class="tab ${pTab==='codex'?'on':''}" data-t="codex">圖鑑</button><button class="tab x" data-t="x">✕</button></div>`;
  if(pTab==='inv'){h+=`<div class="sub">飽食 ${Math.round(P.hunger)}　體力 ${Math.round(P.stam)}　${P.torch>0?'火把剩 '+Math.ceil(P.torch)+' 秒':''}</div>`;let n=0;
-  for(const k of IORDER){if(!has(k))continue;n++;const tool=k==='axe'||k==='rod';h+=`<div class="row"><img src="${iconURL(k)}"><div class="m"><b>${nm(k)}${tool?'':' ×'+P.inv[k]}</b><small>${tool?'工具':FOOD[k]?'可以吃：飽食 +'+FOOD[k][0]+(FOOD[k][1]?'、體力 +'+FOOD[k][1]:''):k==='torch'?'點燃後照亮四周':'素材'}</small></div>${FOOD[k]?`<button data-eat="${k}">吃</button>`:k==='torch'?`<button data-torch="1">點燃</button>`:''}</div>`}
+  for(const k of IORDER){if(!has(k))continue;n++;const tool=k==='axe'||k==='rod'||k==='pot';h+=`<div class="row"><img src="${iconURL(k)}"><div class="m"><b>${nm(k)}${tool?'':' ×'+P.inv[k]}</b><small>${tool?'工具':FOOD[k]?'可以吃：飽食 +'+FOOD[k][0]+(FOOD[k][1]?'、體力 +'+FOOD[k][1]:''):k==='torch'?'點燃後照亮四周':'素材'}</small></div>${FOOD[k]?`<button data-eat="${k}">吃</button>`:k==='torch'?`<button data-torch="1">點燃</button>`:''}</div>`}
   if(!n)h+='<div class="sub">背包空空的，去撿一些樹枝和石頭吧！</div>'}
  else if(pTab==='craft'){h+=`<div class="sub">${nearFire()?'你在營火旁，可以烹飪':'烹飪需要靠近營火'}</div>`;
-  for(const r of RECIPES){const dis=!canCraft(r)||(r.tool&&has(r.id))||(r.fire&&!nearFire());h+=`<div class="row"><img src="${iconURL(r.id)}"><div class="m"><b>${r.n||nm(r.id)}</b><small>${need(r)}</small><small>${r.d}</small></div><button data-craft="${r.id}" ${dis?'disabled':''}>${r.tool&&has(r.id)?'已有':'製作'}</button></div>`}}
- else{for(const q of QUESTS){const ok=q.ok();h+=`<div class="row"><div class="m" style="${ok?'color:#2c8a5a':''}"><b>${ok?'✔ ':'○ '}${q.n}${q.p?'　'+q.p():''}</b></div></div>`}
+  for(const r of RECIPES){const dis=!canCraft(r)||(r.tool&&has(r.id))||(r.fire&&!nearFire())||(r.pot&&!has('pot'));h+=`<div class="row"><img src="${iconURL(r.id)}"><div class="m"><b>${r.n||nm(r.id)}</b><small>${need(r)}</small><small>${r.d}</small></div><button data-craft="${r.id}" ${dis?'disabled':''}>${r.tool&&has(r.id)?'已有':'製作'}</button></div>`}}
+ else if(pTab==='codex'){const cx=codex();let n=0;h+=`<div class="sub">發現 ${CODEX.filter(e=>cx[e[0]]).length} / ${CODEX.length} 種食物　・　已品嚐 ${tasted().length} 種</div>`;
+  for(const[k,hab,how]of CODEX){const ok=cx[k];if(ok)n++;h+=`<div class="row" style="${ok?'':'opacity:.6'}">${ok?`<img src="${iconURL(k)}">`:'<div style="width:36px;height:36px;flex:none;background:#d8c9a8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#8a6f50">?</div>'}<div class="m"><b>${ok?nm(k):'？？？'}</b>${ok?`<small>棲息地／來源：${hab}</small><small>${how}${FOOD[k]?'　飽食 +'+FOOD[k][0]+(FOOD[k][1]?'、體力 +'+FOOD[k][1]:''):''}</small>`:'<small>還沒發現</small>'}</div></div>`}}
+ else if(pTab==='quest'){for(const q of QUESTS){const ok=q.ok();h+=`<div class="row"><div class="m" style="${ok?'color:#2c8a5a':''}"><b>${ok?'✔ ':'○ '}${q.n}${q.p?'　'+q.p():''}</b></div></div>`}
   h+=`<div class="sub">第 ${G.day} 天　種子 ${seed}</div>`}
  $('panel').innerHTML=h}
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();
@@ -337,7 +493,8 @@ const TUT=[
  {t:'走到樹旁邊，按「互動」砍樹拿木材',ok:()=>has('wood'),max:70},
  {t:'再做一根釣竿，在水邊按「互動」釣魚',ok:()=>G.q.rod>0,max:70},
  {t:'天黑會變暗！快做營火和帳篷',ok:()=>G.q.camp>0,max:80},
- {t:'靠近營火打開「合成」，可以烤魚',ok:()=>G.q.cooked>0,max:80}];
+ {t:'靠近營火打開「合成」，可以烤魚',ok:()=>G.q.cooked>0,max:80},
+ {t:'島上還有螃蟹、蛤蜊、椰子等食物，打開「背包」→「圖鑑」看看',ok:()=>false,max:25}];
 function tutorial(dt){const h=$('hint');if(G.tut>=TUT.length){h.classList.add('hide');return}
  const s=TUT[G.tut];G.tutT+=dt;h.classList.remove('hide');h.textContent=s.t;if((s.ok()&&G.tutT>2)||G.tutT>s.max){G.tut++;G.tutT=0}}
 
@@ -356,11 +513,12 @@ function update(dt){
  P.hunger=Math.max(0,P.hunger-dt*.16);
  P.stam=clamp(P.stam+(P.moving?-dt*.12:(P.hunger>15?dt*1.6:dt*.4)),0,100);
  if(P.torch>0)P.torch-=dt;
- for(const o of objs){if(o.cd>0&&o.cd<1e8)o.cd-=dt;if(o.sh>0)o.sh-=dt}
+ for(const o of objs){if(o.cd>0&&o.cd<1e8){o.cd-=dt;if(o.cd<=0&&o.t==='palm')o.fruit=2}if(o.sh>0)o.sh-=dt}
+ crabsUpdate(dt);
  // auto pickup
  const tx=Math.floor(P.x/T),ty=Math.floor(P.y/T);
  for(let yy=ty-1;yy<=ty+1;yy++)for(let xx=tx-1;xx<=tx+1;xx++){if(xx<0||yy<0||xx>=W||yy>=H)continue;const i=grid[yy*W+xx];if(i<0)continue;const o=objs[i];
-  if((o.t==='branch'||o.t==='stone'||o.t==='mushroom')&&o.cd<=0&&Math.hypot(o.x-P.x,o.y-P.y)<22){give(o.t,1);o.cd=o.t==='mushroom'?220:170;sfx.pick();floatText(o.x,o.y-14,'+1 '+nm(o.t),'#fff')}
+  if((o.t==='branch'||o.t==='stone'||o.t==='mushroom')&&o.cd<=0&&Math.hypot(o.x-P.x,o.y-P.y)<22){const pk=o.t==='mushroom'?mushKind(o):o.t;give(pk,1);o.cd=o.t==='mushroom'?220:170;sfx.pick();floatText(o.x,o.y-14,'+1 '+nm(pk),'#fff')}
   else if(o.t==='bundle'&&Math.hypot(o.x-P.x,o.y-P.y)<24){for(const k in o.data)give(k,o.data[k]);o.t='none';grid[yy*W+xx]=-1;sfx.chest();say('撿回了掉落的東西')}}
  // fishing
  const f=G.fish;if(f){if(f.ph==='wait'){f.t-=dt;if(f.t<=0){f.ph='bite';f.bt=1.2;sfx.bite()}}else{f.bt-=dt;if(f.bt<=0){G.fish=null;say('魚跑掉了…')}}}
@@ -409,9 +567,9 @@ function drawTree(o,tm){const x=o.x,y=o.y+12;
  rr(x-3+sh*.3,y-18,6,19,2,'#8a5a2b');
  if(pine){ctx.fillStyle='#2f7d4f';for(let k=0;k<3;k++){const w=17-k*4,by=y-14-k*10;ctx.beginPath();ctx.moveTo(x+sh,by-14);ctx.lineTo(x+w+sh,by+2);ctx.lineTo(x-w+sh,by+2);ctx.closePath();ctx.fill()}ctx.fillStyle='#4a9e66';ctx.beginPath();ctx.moveTo(x+sh,y-44);ctx.lineTo(x+7+sh,y-32);ctx.lineTo(x+sh,y-32);ctx.fill()}
  else{ell(x+sh,y-30,16,14,'#3f9a4a');ell(x-7+sh,y-26,10,9,'#4aad54');ell(x+8+sh,y-34,9,8,'#58bb60');ell(x-3+sh,y-36,5,3,'#79d17d')}}
-function drawBush(o){const x=o.x,y=o.y+10;shadow(x,y,11);ell(x,y-7,12,9,'#3f8f47');ell(x-6,y-9,8,7,'#4aa352');ell(x+7,y-6,7,6,'#438f4b');if(o.cd<=0){for(const[dx,dy]of[[-6,-8],[2,-12],[8,-5],[-1,-4],[-10,-3]])ell(x+dx,y+dy,2.6,2.6,'#e5455a'),ell(x+dx-.8,y+dy-.8,.8,.8,'#ffd6dc')}}
+function drawBush(o){const x=o.x,y=o.y+10;shadow(x,y,11);ell(x,y-7,12,9,'#3f8f47');ell(x-6,y-9,8,7,'#4aa352');ell(x+7,y-6,7,6,'#438f4b');if(o.cd<=0){const wb=bushKind(o)==='wildberry';for(const[dx,dy]of[[-6,-8],[2,-12],[8,-5],[-1,-4],[-10,-3]])ell(x+dx,y+dy,2.6,2.6,wb?'#4a3a8a':'#e5455a'),ell(x+dx-.8,y+dy-.8,.8,.8,wb?'#9a8ad0':'#ffd6dc')}}
 function drawBoulder(o){const x=o.x,y=o.y+11;if(o.cd>0){shadow(x,y,7);ell(x,y-3,6,4,'#8a9096');return}shadow(x,y,14);ell(x,y-8,14,11,'#8d949b');ell(x-4,y-12,9,6,'#aab1b8');ell(x+6,y-3,6,4,'#79808a')}
-function drawGround(o,tm){const x=o.x,y=o.y;shadow(x,y+8,8);ctx.drawImage(icon(o.t),x-11,y-14+Math.sin(tm*3+o.v*9)*.8,22,22)}
+function drawGround(o,tm,k){const x=o.x,y=o.y;shadow(x,y+8,8);ctx.drawImage(icon(k||o.t),x-11,y-14+Math.sin(tm*3+o.v*9)*.8,22,22)}
 function drawChest(o){const x=o.x,y=o.y+12;shadow(x,y,13);rr(x-11,y-14,22,14,3,'#9a6130');rr(x-11,y-14,22,5,3,'#b9783c');ctx.fillStyle='#e0b24a';ctx.fillRect(x-1.5,y-12,3,6);
  if(o.done){ctx.fillStyle='#6b3e1d';ctx.fillRect(x-11,y-17,22,4);ell(x,y-9,8,3,'#ffe08a')}else{rr(x-11,y-22,22,9,[5,5,0,0],'#b9783c');ctx.fillStyle='#e0b24a';ctx.fillRect(x-1.5,y-16,3,4)}}
 function drawRaft(o,tm){const x=o.x+(o.wx||0)*8,y=o.y+(o.wy||0)*8+8;const f=o.done;shadow(x,y+2,17);
@@ -449,10 +607,12 @@ function render(ts){
  drawTerrain(x0,y0,x1,y1,tm);
  const dr=[];
  for(let y=y0-1;y<=y1+2;y++)for(let x=x0-1;x<=x1+1;x++){if(x<0||y<0||x>=W||y>=H)continue;const i=grid[y*W+x];if(i<0)continue;const o=objs[i];
-  switch(o.t){case'tree':dr.push([o.y+12,()=>drawTree(o,tm)]);break;case'bush':dr.push([o.y+10,()=>drawBush(o)]);break;case'boulder':dr.push([o.y+11,()=>drawBoulder(o)]);break;
-   case'branch':case'stone':case'mushroom':if(o.cd<=0)dr.push([o.y,()=>drawGround(o,tm)]);break;case'bundle':dr.push([o.y,()=>drawGround(o,tm)]);break;
+  switch(o.t){case'reef':dr.push([o.y+8,()=>drawReef(o)]);break;case'palm':dr.push([o.y+12,()=>drawPalm(o,tm)]);break;case'hive':dr.push([o.y+12,()=>drawHive(o,tm)]);break;case'clam':if(o.cd<=0)dr.push([o.y,()=>drawClam(o,tm)]);break;case'seaweed':if(o.cd<=0)dr.push([o.y,()=>drawSeaweed(o,tm)]);break;case'wildveg':if(o.cd<=0)dr.push([o.y,()=>drawWildveg(o,tm)]);break;case'spot':if(o.cd<=0)dr.push([o.y,()=>drawSpot(o)]);break;
+   case'tree':dr.push([o.y+12,()=>drawTree(o,tm)]);break;case'bush':dr.push([o.y+10,()=>drawBush(o)]);break;case'boulder':dr.push([o.y+11,()=>drawBoulder(o)]);break;
+   case'branch':case'stone':if(o.cd<=0)dr.push([o.y,()=>drawGround(o,tm)]);break;case'mushroom':if(o.cd<=0)dr.push([o.y,()=>drawGround(o,tm,mushKind(o))]);break;case'bundle':dr.push([o.y,()=>drawGround(o,tm)]);break;
    case'chest':dr.push([o.y+12,()=>drawChest(o)]);break;case'raft':dr.push([o.y+8,()=>drawRaft(o,tm)]);break;case'campfire':dr.push([o.y+10,()=>drawCamp(o,tm)]);break;case'tent':dr.push([o.y+13,()=>drawTent(o)]);break}}
  for(const c of crits)if(c.x>cam.x-30&&c.x<cam.x+vwW+30&&c.y>cam.y-30&&c.y<cam.y+vhW+30)dr.push([c.y+8,()=>drawCritter(c,tm)]);
+ for(const c of crabs)if(c.cd<=0&&c.x>cam.x-30&&c.x<cam.x+vwW+30&&c.y>cam.y-30&&c.y<cam.y+vhW+30)dr.push([c.y+6,()=>drawCrab(c,tm)]);
  dr.push([P.y,()=>drawPlayer(tm)]);
  dr.sort((a,b)=>a[0]-b[0]);for(const d of dr)d[1]();
  // target bubble
@@ -502,6 +662,7 @@ $('btnA').addEventListener('pointerdown',e=>{e.preventDefault();press()});
 $('btnM').addEventListener('pointerdown',e=>{e.preventDefault();ac();togglePanel()});
 cv.addEventListener('pointerdown',e=>{ac();if(G.mode!=='play')return;const wx=e.clientX/sc+cam.x,wy=e.clientY/sc+cam.y;
  const l=findTargets(wx,wy,26).filter(t=>Math.hypot((t.o||t.c).x-P.x,(t.o||t.c).y-P.y)<70);
+ const cb=nearCrab(wx,wy,22);if(cb&&Math.hypot(cb.x-P.x,cb.y-P.y)<60&&(!l.length||l[0].d>Math.hypot(cb.x-wx,cb.y-wy)))return doAction({crab:cb});
  if(l.length)return doAction(l[0]);
  const tx=Math.floor(wx/T),ty=Math.floor(wy/T);if(tx>=0&&ty>=0&&tx<W&&ty<H&&isWater(ter[ty*W+tx])&&has('rod')&&Math.hypot(wx-P.x,wy-P.y)<70){const d=Math.hypot(wx-P.x,wy-P.y)||1;P.fx=(wx-P.x)/d;P.fy=(wy-P.y)/d;if(waterAhead())return doAction({fish:1})}
  say('靠近一點，再點一下物品')});
