@@ -1277,7 +1277,7 @@ function r4DrawEnts(dr,tm,vwW,vhW){const inV=(x,y,m)=>x>cam.x-m&&x<cam.x+vwW+m&&
  if(KB.length)dr.push([1e9,drawKB])}
 function r4Mini(){if(R4.ready){mx2.fillStyle='#8a4a1c';mx2.fillRect(RAFT.x/T-1.5,RAFT.y/T-1.5,3,3)}for(const o of R4.chests)if(!o.done&&expl[o.ty*W+o.tx]){mx2.fillStyle='#ffe04a';mx2.fillRect(o.tx-1,o.ty-1,3,3)}for(const b of BOT){mx2.fillStyle='#e8fffa';mx2.fillRect(b.x/T-1,b.y/T-1,2,2)}}
 /* kraken */
-const KR_GRACE=25,KR_MEAN=160,KR_WARN=2.2,KR_TIME=7.5,KR_BASE=4,KR_KICK=7,KR_NEED=100;
+const KR_GRACE=25,KR_MEAN=160,KR_WARN=2.2,KR_TIME=7.5,KR_BASE=2,KR_KICK=4,KR_DECAY=2.5,KR_NEED=100;/* retuned 2026-12-12: ~8 taps/s sustained to escape */
 function bubble(){if(KB.length<90)KB.push({x:RAFT.x+(Math.random()-.5)*110,y:RAFT.y+(Math.random()-.5)*70,t:0,life:.8+Math.random()*.6,r:2+Math.random()*3});if(Math.random()<.15)sfx.bloop()}
 function splashFx(x,y){for(let i=0;i<5&&KB.length<90;i++){KB.push({d:1,x,y,vx:(Math.random()-.5)*60,vy:-40-Math.random()*40,t:0,life:.45})}}
 function fxUpdate(dt){if(KB.length){for(const b of KB){b.t+=dt;if(b.d){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=160*dt}}KB=KB.filter(b=>b.t<b.life)}SHAKE=Math.max(0,SHAKE-dt*10);
@@ -1293,7 +1293,7 @@ function krUpdate(dt){fxUpdate(dt);const k=KR;if(!k||k.ph==='sink'){if(G.mode===
  if(k.ph==='warn'){k.rise=Math.min(1,k.t/KR_WARN);SHAKE=Math.max(SHAKE,3+k.rise*4);if(Math.random()<dt*30)bubble();k.gap=80-k.rise*15;kp();
   if(k.t>=1.1&&!k.ey){k.ey=1;$('krMsg').textContent='是克拉肯！快逃！';sfx.roar()}
   if(k.t>=KR_WARN){k.ph='chase';k.t=0;$('krMsg').classList.add('hide');$('krChase').classList.remove('hide');$('krTaps').textContent=''}return}
- if(k.ph==='chase'){k.v*=Math.exp(-2.5*dt);const rate=KR_BASE+k.v;k.prog=Math.min(KR_NEED,k.prog+rate*dt);const mv=rate*1.6*dt,nx=RAFT.x+k.dir.x*mv,ny=RAFT.y+k.dir.y*mv;if(raftOk(nx,ny)){RAFT.x=nx;RAFT.y=ny}
+ if(k.ph==='chase'){k.v*=Math.exp(-KR_DECAY*dt);const rate=KR_BASE+k.v;k.prog=Math.min(KR_NEED,k.prog+rate*dt);const mv=rate*1.6*dt,nx=RAFT.x+k.dir.x*mv,ny=RAFT.y+k.dir.y*mv;if(raftOk(nx,ny)){RAFT.x=nx;RAFT.y=ny}
   P.x=RAFT.x;P.y=RAFT.y;P.fx=k.dir.x;P.fy=k.dir.y;k.gap=clamp(62+(k.prog-KR_NEED*k.t/KR_TIME)*1.4,16,170);kp();SHAKE=Math.max(SHAKE,1.5);if(Math.random()<dt*6)bubble();
   $('krTime').style.width=Math.max(0,100-k.t/KR_TIME*100)+'%';$('krDist').style.width=k.prog+'%';
   if(k.prog>=KR_NEED)return krEscape();
