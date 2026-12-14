@@ -70,6 +70,12 @@ canvas#c{position:fixed;inset:0;display:block}
 .dlg .r{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .dlg small{color:#8a6f50;font-weight:600}
 #mgDem:disabled{background:#cbbfa8}
+#dropbox{position:fixed;inset:0;background:rgba(10,20,30,.5);display:flex;align-items:center;justify-content:center;z-index:22}
+#dropbox .dlg img{width:48px;height:48px;margin:0 auto}
+#dropbox button{border:0;border-radius:10px;background:#f08a3c;color:#fff;font-weight:800;padding:10px 16px;font-size:15px;font-family:inherit;min-height:42px}
+#dropbox button.alt{background:#9a8c78}
+#dropbox button.dbd{background:#d9604f}
+.row[data-inv]{cursor:pointer}
 #kr{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;padding-top:calc(150px + env(safe-area-inset-top));background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(40,10,60,.45));touch-action:none}
 #krMsg{font-size:22px;font-weight:900;color:#fff;text-shadow:0 2px 0 #4a2a78,0 0 10px rgba(0,0,0,.6);text-align:center;padding:0 16px}
 #krChase{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(86vw,340px)}
@@ -111,6 +117,7 @@ canvas#c{position:fixed;inset:0;display:block}
 <div id="mvbar" class="hide"><div id="mvTxt">移動</div><div class="r"><button class="mv" data-mv="-1,0">◀</button><div><button class="mv" data-mv="0,-1">▲</button></div><div><button class="mv" data-mv="0,1">▼</button></div><button class="mv" data-mv="1,0">▶</button></div><div class="r"><button id="mvOk">放在這裡</button><button id="mvNo" class="alt">取消</button></div></div>
 <div id="manage" class="hide"><div class="dlg"><div id="mgTitle" style="font-size:18px"></div><small>長按建築或「互動」鍵也能打開這個選單</small><div class="r"><button id="mgMove">移動</button><button id="mgDem">拆除</button><button id="mgCancel" class="alt">取消</button></div><small id="mgNote"></small></div></div>
 <div id="confirm" class="hide"><div class="dlg"><div id="cfTitle" style="font-size:18px"></div><div id="cfText"></div><div class="r"><button id="cfOk">拆除</button><button id="cfNo" class="alt">取消</button></div></div></div>
+<div id="dropbox" class="hide"><div class="dlg"><img id="dbImg" alt=""><div id="dbTitle" style="font-size:18px"></div><div id="dbText"></div><div class="r" id="dbUse"></div><div class="r" id="dbMain"><button id="dbOne" class="dbd">丟 1 個</button><button id="dbAll" class="dbd">全部丟掉</button></div><div class="r hide" id="dbConf"><button id="dbYes" class="dbd">確定丟掉</button></div><div class="r"><button id="dbNo" class="alt">取消</button></div><small>點物品那一列可以打開這個選單</small></div></div>
 <div id="namebox" class="hide"><div class="nbin"><div id="nbTitle"></div><input id="nbIn" maxlength="8" autocomplete="off"><div id="nbErr"></div><button class="big" id="nbOk">好了</button></div></div>
 <div id="start">
   <h1>小島探險家</h1>
@@ -801,7 +808,8 @@ function renderPanel(){if(!panelOpen)return;let h='';
  const head=t=>'<div class="tabs"><div class="ttl">'+t+'</div><button class="tab x" data-t="x">✕</button></div>';
  if(pTab!=='npc'&&pTab!=='store')h+='<div class="tabs">'+TABS.map(([k,n])=>'<button class="tab '+(pTab===k?'on':'')+'" data-t="'+k+'">'+n+'</button>').join('')+'<button class="tab x" data-t="x">✕</button></div>';
  if(pTab==='inv'){h+='<div class="sub">飽食 '+Math.round(P.hunger)+'　體力 '+Math.round(P.stam)+'　背包 '+usedSlots()+'/'+slotMax()+' 格'+(P.torch>0?'　火把剩 '+Math.ceil(P.torch)+' 秒':'')+'</div>';const ks=invKeys();
-  for(const k of ks){const tool=TOOLS.includes(k),fu=FURN.includes(k);h+='<div class="row"><img src="'+iconURL(k)+'"><div class="m"><b>'+nm(k)+(tool?'':' ×'+P.inv[k])+'</b><small>'+(tool?'工具':fu?'家具：按「擺放」放在面前':FOOD[k]?'可以吃：飽食 +'+FOOD[k][0]+(FOOD[k][1]?'、體力 +'+FOOD[k][1]:''):k==='torch'?'點燃後照亮四周':'素材')+'</small></div>'+(FOOD[k]?'<button data-eat="'+k+'">吃</button>':k==='torch'?'<button data-torch="1">點燃</button>':fu?'<button data-place="'+k+'">擺放</button>':'')+'</div>'}
+  for(const k of ks){const tool=TOOLS.includes(k),fu=FURN.includes(k);h+='<div class="row" data-inv="'+k+'"><img src="'+iconURL(k)+'"><div class="m"><b>'+nm(k)+(tool?'':' ×'+P.inv[k])+'</b><small>'+(tool?'工具':fu?'家具：按「擺放」放在面前':FOOD[k]?'可以吃：飽食 +'+FOOD[k][0]+(FOOD[k][1]?'、體力 +'+FOOD[k][1]:''):k==='torch'?'點燃後照亮四周':'素材')+'</small></div>'+(FOOD[k]?'<button data-eat="'+k+'">吃</button>':k==='torch'?'<button data-torch="1">點燃</button>':fu?'<button data-place="'+k+'">擺放</button>':'')+'</div>'}
+  if(ks.length)h+='<div class="sub">點物品可以吃、擺放或丟掉</div>';
   if(!ks.length)h+='<div class="sub">背包空空的，去撿一些樹枝和石頭吧！</div>'}
  else if(pTab==='craft'){const lv=benchLv();h+='<div class="sub">'+(nearFire()?'在營火旁，可以烹飪':'烹飪要靠近營火')+'　・　'+(lv?'在工作台旁（Lv'+lv+'）':'進階配方要靠近工作台')+'</div>';
   if(lv){const nx=BENCHUP[lv+1];h+='<div class="row" style="background:#eaf6ef"><img src="'+iconURL('bench')+'"><div class="m"><b>工作台 Lv'+lv+(nx?' → Lv'+(lv+1):'（最高級）')+'</b>'+(nx?'<small>'+need({need:nx})+'</small><small>升級後可以做更多東西</small>':'<small>所有配方都能做了</small>')+'</div>'+(nx?'<button data-up="1" '+(canCraft({need:nx})?'':'disabled')+'>升級</button>':'')+'</div>'}
@@ -838,7 +846,7 @@ function storeOp(d){const b=G.box;if(!b)return;const bi=b.data.inv,bk=()=>Object
  if(d.si||d.sia){if(!has(k))return;if(!bi[k]&&bk()>=20){say('箱子滿了');sfx.no();return}const n=d.sia?P.inv[k]:1;take(k,n);bi[k]=(bi[k]||0)+n}
  else{if(!bi[k])return;if(!canHold(k)){fullWarn();return}const n=d.soa?bi[k]:1;bi[k]-=n;if(bi[k]<=0)delete bi[k];give(k,n)}
  sfx.pick();renderPanel()}
-$('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ac();const d=b.dataset;
+$('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const rw=pTab==='inv'&&e.target.closest('.row[data-inv]');if(rw){ac();openDrop(rw.dataset.inv)}return}if(b.disabled)return;ac();const d=b.dataset;
  if(d.t==='x')return closePanel();if(d.t){pTab=d.t;return renderPanel()}
  if(d.craft)return craft(d.craft);if(d.eat)return eat(d.eat);if(d.torch)return lightTorch();if(d.up)return upgradeBench();if(d.place)return placeFurn(d.place);
  const pet=id=>WS.pets.find(p=>p.id===id);
@@ -890,7 +898,7 @@ function update(dt){
  const tx=Math.floor(P.x/T),ty=Math.floor(P.y/T);
  for(let yy=ty-1;yy<=ty+1;yy++)for(let xx=tx-1;xx<=tx+1;xx++){if(xx<0||yy<0||xx>=W||yy>=H)continue;const i=grid[yy*W+xx];if(i<0)continue;const o=objs[i];
   if((o.t==='branch'||o.t==='stone'||o.t==='mushroom')&&o.cd<=0&&Math.hypot(o.x-P.x,o.y-P.y)<22){const pk=o.t==='mushroom'?mushKind(o):o.t;if(!canHold(pk)){fullWarn();continue}give(pk,1);o.cd=o.t==='mushroom'?220:170;sfx.pick();floatText(o.x,o.y-14,'+1 '+nm(pk),'#fff')}
-  else if(o.t==='bundle'&&Math.hypot(o.x-P.x,o.y-P.y)<24){for(const k in o.data)give(k,o.data[k]);o.t='none';o.data={};grid[yy*W+xx]=-1;sfx.chest();say('撿回了掉落的東西')}}
+  else if(o.t==='bundle'&&Math.hypot(o.x-P.x,o.y-P.y)<24){if(o.hold&&Math.hypot(o.hold[0]-P.x,o.hold[1]-P.y)<26)continue;o.hold=null;for(const k in o.data)give(k,o.data[k]);o.t='none';o.data={};grid[yy*W+xx]=-1;sfx.chest();say('撿回了掉落的東西')}}
  // fishing
  const f=G.fish;if(f){if(f.ph==='wait'){f.t-=dt;if(f.t<=0){f.ph='bite';f.bt=has('goodrod')?1.9:1.2;sfx.bite()}}else{f.bt-=dt;if(f.bt<=0){G.fish=null;say('魚跑掉了…')}}}
  // critters
@@ -1317,6 +1325,51 @@ function r4TestSetup(){$('krEnd').classList.add('hide');$('kr').classList.add('h
 $('kr').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();ac();krTap()});
 $('krOk').addEventListener('click',()=>{if(performance.now()-R4.endAt<900)return;ac();$('krEnd').classList.add('hide');if(KTEST){r4TestSetup();return}G.mode='play';say('好險…在深海看到泡泡時，要趕快狂點划走喔！')});
 $('krExit').addEventListener('click',()=>{location.href=location.pathname});
+
+/* ---------- round 5: discard items from the backpack ---------- */
+let DB=null;/* {k,n,step} */
+const isToolItem=k=>TOOLS.includes(k);
+function onWaterNow(){if(onRaft())return true;const tx=Math.floor(P.x/T),ty=Math.floor(P.y/T);return tx<0||ty<0||tx>=W||ty>=H||isWater(ter[ty*W+tx])}
+/* dry spot for dropBundle: prefer a tile whose centre is >=30px from the player (so it isn't picked straight back up), nearest first, within 3 tiles */
+function discardOrigin(){const tx=Math.floor(P.x/T),ty=Math.floor(P.y/T);let near=null,nd=1e9,any=null,ad=1e9;
+ for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const x=tx+dx,y=ty+dy;if(x<1||y<1||x>=W-1||y>=H-1||isWater(ter[y*W+x]))continue;const gi=grid[y*W+x];if(gi>=0&&objs[gi].t!=='bundle')continue;
+  const d=Math.hypot(x*T+T/2-P.x,y*T+T/2-P.y);if(d<ad){ad=d;any=[x,y]}if(d>=30&&d<nd){nd=d;near=[x,y]}}
+ const s=near||any;return s?{x:s[0]*T+T/2,y:s[1]*T+T/2}:null}
+function renderDrop(){const k=DB.k,n=P.inv[k]||0,tool=isToolItem(k);$('dbImg').src=iconURL(k);
+ const use=$('dbUse');let u='';if(DB.step===0){if(FOOD[k])u='<button data-dbuse="eat">吃</button>';else if(k==='torch')u='<button data-dbuse="torch">點燃</button>';else if(FURN.includes(k))u='<button data-dbuse="place">擺放</button>'}
+ use.innerHTML=u;use.classList.toggle('hide',!u);
+ if(DB.step===0){$('dbTitle').textContent=nm(k)+(tool?'':' ×'+n);$('dbText').textContent=(tool?'這是工具，丟掉前會再確認一次。':'')+(onWaterNow()?'在水上不能丟東西喔。':'丟掉的東西會放在附近的地上，走過去就能撿回來。');
+  $('dbOne').textContent=tool||n<=1?'丟掉':'丟 1 個';$('dbAll').classList.toggle('hide',tool||n<=1);$('dbMain').classList.remove('hide');$('dbConf').classList.add('hide')}
+ else{$('dbTitle').textContent='要丟掉'+nm(k)+'嗎？';$('dbText').textContent='這是重要的工具'+(k==='basket'?'（丟掉後背包會變回 18 格，多出來的東西會變成地上的小包裹）':'')+'，確定要丟掉嗎？';
+  $('dbMain').classList.add('hide');$('dbConf').classList.remove('hide')}}
+function openDrop(k){if(!has(k)||pTab!=='inv')return;DB={k,step:0};renderDrop();$('dropbox').classList.remove('hide')}
+function closeDrop(){DB=null;$('dropbox').classList.add('hide')}
+function askDrop(all){if(!DB)return;const k=DB.k;if(!has(k)){closeDrop();return}
+ if(onWaterNow()){say('在水上不能丟東西喔');sfx.no();return}
+ DB.n=all||isToolItem(k)?P.inv[k]:1;
+ if(isToolItem(k)&&DB.step===0){DB.step=1;renderDrop();return}
+ doDrop()}
+function doDrop(){if(!DB)return;const k=DB.k;if(!has(k)){closeDrop();return}
+ if(onWaterNow()){say('在水上不能丟東西喔');sfx.no();return}
+ const n=Math.min(DB.n||1,P.inv[k]),org=discardOrigin();
+ if(!org){say('附近沒有可以放東西的地方，東西還在背包裡');sfx.no();return}
+ const before=objs.length;if(!dropBundle(org.x,org.y,{[k]:n})){say('放不到地上，東西還在背包裡');sfx.no();return}
+ take(k,n);
+ /* basket gone: if the bag is now over 18 slots, the extra stacks become a bundle (same as a full bag) */
+ let extra='';if(k==='basket'){const over=[],lst=invKeys().filter(q=>!TOOLS.includes(q));while(lst.length>slotMax())over.push(lst.pop());/* drop the stacks at the end of the list first */
+  if(over.length){const ex={};for(const q of over){ex[q]=P.inv[q];take(q,P.inv[q])}
+   const cs=objs.filter(o=>o.t==='bundle').map(o=>o.id);if(dropBundle(org.x,org.y,ex)){extra='，多出來的'+itemsTxt(ex)+'也放在地上了';for(const o of objs)if(o.t==='bundle'&&!cs.includes(o.id))o.hold=[P.x,P.y]}
+   else{for(const q in ex)give(q,ex[q]);extra='，不過多出來的東西放不到地上，還留在背包裡'}}}
+ for(let i=before;i<objs.length;i++)if(objs[i].t==='bundle')objs[i].hold=[P.x,P.y];
+ for(const o of objs)if(o.t==='bundle'&&Math.hypot(o.x-P.x,o.y-P.y)<30&&!o.hold)o.hold=[P.x,P.y];
+ closeDrop();sfx.pick();say('把 '+nm(k)+(n>1?' ×'+n:'')+' 丟在地上了，走過去就能撿回來'+extra);renderPanel();save()}
+$('dbOne').addEventListener('click',()=>{ac();askDrop(false)});
+$('dbAll').addEventListener('click',()=>{ac();askDrop(true)});
+$('dbYes').addEventListener('click',()=>{ac();doDrop()});
+$('dbNo').addEventListener('click',()=>{ac();closeDrop()});
+$('dbUse').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!DB)return;ac();const k=DB.k,a=b.dataset.dbuse;closeDrop();if(a==='eat')eat(k);else if(a==='torch')lightTorch();else if(a==='place')placeFurn(k)});
+$('dropbox').addEventListener('click',e=>{if(e.target===$('dropbox'))closeDrop()});
+const _closePanel5=closePanel;closePanel=function(){closeDrop();return _closePanel5()};
 
 /* ---------- boot ---------- */
 function startPlay(){$('start').classList.add('hide');$('end').classList.add('hide');for(const id of['hud','joy','btnA','btnM'])$(id).classList.remove('hide');G.mode='play';G.tutT=0;save()}
