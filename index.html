@@ -38,7 +38,7 @@ canvas#c{position:fixed;inset:0;display:block}
 .row{display:flex;align-items:center;gap:8px;background:#fffaf0;border-radius:12px;padding:6px 8px;margin-bottom:6px;font-size:14px}
 .row img{width:36px;height:36px;flex:none}.row .m{flex:1;line-height:1.3}.row small{display:block;color:#8a6f50;font-size:12px}
 .row button,.big{border:0;border-radius:10px;background:#f08a3c;color:#fff;font-weight:800;padding:8px 12px;font-size:14px;font-family:inherit}
-.row button:disabled{background:#cbbfa8}.need{color:#d23a3a}.okc{color:#2c8a5a}
+.row button:disabled{background:#cbbfa8}.need{color:#d23a3a}.okc{color:#2c8a5a}.row small.why{color:#c4502a;font-weight:800}.row.unk img{opacity:.45}.row.unk b{color:#8a7a66}
 .sub{font-size:13px;margin:2px 4px 8px;font-weight:700}
 #start,#end{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(rgba(20,50,70,.78),rgba(20,50,70,.45) 60%,rgba(20,50,70,.78));color:#fff;text-align:center;padding:20px}
 #start h1,#end h1{margin:0;font-size:38px;text-shadow:0 3px 0 #2b6a73,0 6px 12px rgba(0,0,0,.4);letter-spacing:2px}
@@ -503,9 +503,15 @@ function fixReefPaths(){const sx=spawn.x/T|0,sy=spawn.y/T|0,D=[[1,0],[-1,0],[0,1
 function initBirds(){birds=[];const r=rng2(777),cand=[];for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){const i=y*W+x;if(reachMap&&reachMap[i]&&ter[i]===SAND&&grid[i]<0)cand.push(i)}
  for(let k=0;k<5&&cand.length;k++){const i=cand.splice((r()*cand.length)|0,1)[0],x=i%W,y=(i/W)|0;birds.push({id:'b'+k,kind:0,x:x*T+16,y:y*T+16,hx:x*T+16,hy:y*T+16,tx:x*T+16,ty:y*T+16,t:r()*3,face:1,hop:0,heart:0})}}
 /* workbench */
-function benchNear(){for(const o of objs)if(o.t==='bench'&&Math.abs(o.x-P.x)<96&&Math.abs(o.y-P.y)<96)return o;return null}
-function benchLv(){const b=benchNear();return b?((b.data&&b.data.lv)||1):0}
-function upgradeBench(){const b=benchNear();if(!b)return;b.data=b.data||{};const lv=b.data.lv||1,nd=BENCHUP[lv+1];if(!nd){say('工作台已經是最高等級了');return}for(const k in nd)if(!has(k,nd[k])){say('升級材料不夠');sfx.no();return}for(const k in nd)take(k,nd[k]);b.data.lv=lv+1;sfx.craft();say('工作台升到 Lv'+(lv+1)+'，解鎖新的配方！');renderPanel()}
+/* round 6: level of one bench, tolerant of old/odd saves (missing data or lv -> Lv1, numeric strings ok, clamped to 1..3) */
+function benchLevelOf(o){const n=o&&o.data?Math.floor(+o.data.lv):NaN;return n>=1?Math.min(3,n):1}
+const benchInRange=o=>o.t==='bench'&&Math.abs(o.x-P.x)<96&&Math.abs(o.y-P.y)<96;
+/* the bench used for crafting/upgrading: the highest-level bench within range (ties: the first one) */
+function benchNear(){let best=null;for(const o of objs)if(benchInRange(o)&&(!best||benchLevelOf(o)>benchLevelOf(best)))best=o;return best}
+function benchLv(){const b=benchNear();return b?benchLevelOf(b):0}
+/* highest level of any bench on the island (only for messages when the player is not standing by one) */
+function islandBenchLv(){let m=0;for(const o of objs)if(o.t==='bench')m=Math.max(m,benchLevelOf(o));return m}
+function upgradeBench(){const b=benchNear();if(!b)return;b.data=b.data||{};const lv=benchLevelOf(b),nd=BENCHUP[lv+1];if(!nd){say('工作台已經是最高等級了');return}for(const k in nd)if(!has(k,nd[k])){say('升級材料不夠');sfx.no();return}for(const k in nd)take(k,nd[k]);b.data.lv=lv+1;sfx.craft();say('工作台升到 Lv'+(lv+1)+'，解鎖新的配方！');renderPanel()}
 /* placed objects */
 function hutRes(o){const id=o.data&&o.data.res;return id?WS.npc.res.find(r=>r.id===id):null}
 function r3Usable(o){if(R4OBJ[o.t])return r4Usable(o);if(o.t==='note')return!o.done;return o.t==='bench'||o.t==='box'||o.t==='bed'||o.t==='hut'||DECOR.includes(o.t)}
@@ -521,8 +527,13 @@ function r3Act(o){if(R4OBJ[o.t])return r4ObjAct(o);switch(o.t){
  if(DECOR.includes(o.t)){pickUp(o);return true}return false}
 function placeAt(type,extra){if(onRaft())return null;const dirs=[[P.fx,P.fy],[1,0],[-1,0],[0,1],[0,-1]];for(const[dx,dy]of dirs)for(const d of[28,42]){const tx=Math.floor((P.x+dx*d)/T),ty=Math.floor((P.y+dy*d)/T);if(tx<1||ty<1||tx>=W-1||ty>=H-1)continue;const t=ter[ty*W+tx],gi=grid[ty*W+tx];if(isWater(t)||(gi>=0&&objs[gi].t!=='none'))continue;if(tx===Math.floor(P.x/T)&&ty===Math.floor(P.y/T))continue;return addObj(type,tx,ty,Object.assign({id:uid()},extra||{}))}return null}
 function placeFurn(k){if(!has(k))return;closePanel();const o=placeAt(k,k==='box'?{data:{inv:{}}}:{data:{}});if(!o){say('面前放不下，換個空地試試');sfx.no();return}take(k,1);sfx.craft();say('擺好了：'+nm(k)+'（按「互動」可以收回）')}
-function recipeWhy(r){if(r.tool&&(has(r.id)||(r.id==='rod'&&has('goodrod'))))return'已有';const bl=benchLv();if(r.bench&&bl<r.bench)return bl?'工作台要升到 Lv'+r.bench:'要靠近工作台';if(r.fire&&!nearFire())return'要靠近營火才能料理';if(r.pot&&!has('pot'))return'需要石鍋才能煮湯';if(!canCraft(r))return'材料不夠';return''}
-function craft(id){const r=RECIPES.find(x=>x.id===id);if(!r||(r.hidden&&!known(id)))return;
+function recipeWhy(r){if(r.tool&&(has(r.id)||(r.id==='rod'&&has('goodrod'))))return'已有';const w=[],bl=benchLv();
+ if(r.hidden&&!known(r.id))w.push('還沒學會這個配方');
+ if(r.bench&&bl<r.bench){if(bl)w.push('需要工作台 Lv'+r.bench);else{const ib=islandBenchLv();w.push(ib?'要站在工作台旁邊（你的工作台 Lv'+ib+'）':'要先做一座工作台')}}
+ if(r.fire&&!nearFire())w.push('要靠近營火才能料理');if(r.pot&&!has('pot'))w.push('需要石鍋才能煮湯');if(!canCraft(r))w.push('材料不夠');
+ if(!w.length&&!r.place&&!r.tool&&!canHold(r.id))w.push('背包滿了，先空出一格');
+ return w.join('、')}
+function craft(id){const r=RECIPES.find(x=>x.id===id);if(!r)return;
  const why=recipeWhy(r);if(why){say(why==='已有'?'你已經有了':why);sfx.no();return}
  if(id==='tent'&&objs.some(o=>o.t==='tent')){say('一頂帳篷就夠了');sfx.no();return}
  if(id==='bench'&&objs.some(o=>o.t==='bench')){say('一座工作台就夠了，靠近它可以升級');sfx.no();return}
@@ -666,7 +677,7 @@ function drawHut(o,tm){const x=o.x,y=o.y+14,r=hutRes(o);shadow(x,y,22);rr(x-18,y
  ctx.fillStyle='#d9694a';ctx.beginPath();ctx.moveTo(x-24,y-21);ctx.lineTo(x,y-44);ctx.lineTo(x+24,y-21);ctx.closePath();ctx.fill();ctx.fillStyle='#b85538';ctx.fillRect(x-23,y-22,46,3);
  rr(x-5,y-15,10,15,[4,4,0,0],'#6b3e1d');ell(x+2.6,y-7,1,1,'#e0b24a');rr(x+8,y-19,7,6,1,r&&isNight()?'#ffe08a':'#9fd3e6');ctx.fillStyle='#fff';ctx.fillRect(x+11.2,y-19,.8,6);
  if(r){rr(x-16,y-20,8,6,1,'#f6ead4');ell(x-12,y-17,1.5,1.5,'#e76f8a')}}
-function drawBench(o){const x=o.x,y=o.y+10;shadow(x,y,16);ctx.drawImage(icon('bench'),x-19,y-32,38,38);const lv=(o.data&&o.data.lv)||1;for(let k=0;k<lv;k++)ell(x-6+k*6,y-32,2.2,2.2,'#ffe04a')}
+function drawBench(o){const x=o.x,y=o.y+10;shadow(x,y,16);ctx.drawImage(icon('bench'),x-19,y-32,38,38);const lv=benchLevelOf(o);for(let k=0;k<lv;k++)ell(x-6+k*6,y-32,2.2,2.2,'#ffe04a')}
 function drawFurn(o){const x=o.x,y=o.y;if(o.t==='rug'){ctx.drawImage(icon('rug'),x-22,y-16,44,33);return}const s=o.t==='bed'||o.t==='sofa'?40:30;shadow(x,y+12,s*.36);ctx.drawImage(icon(o.t),x-s/2,y+14-s,s,s)}
 function r3DrawObj(o,dr,tm){if(R4OBJ[o.t])return r4DrawObj(o,dr,tm);switch(o.t){
  case'bench':dr.push([o.y+10,()=>drawBench(o)]);break;
@@ -811,11 +822,11 @@ function renderPanel(){if(!panelOpen)return;let h='';
   for(const k of ks){const tool=TOOLS.includes(k),fu=FURN.includes(k);h+='<div class="row" data-inv="'+k+'"><img src="'+iconURL(k)+'"><div class="m"><b>'+nm(k)+(tool?'':' ×'+P.inv[k])+'</b><small>'+(tool?'工具':fu?'家具：按「擺放」放在面前':FOOD[k]?'可以吃：飽食 +'+FOOD[k][0]+(FOOD[k][1]?'、體力 +'+FOOD[k][1]:''):k==='torch'?'點燃後照亮四周':'素材')+'</small></div>'+(FOOD[k]?'<button data-eat="'+k+'">吃</button>':k==='torch'?'<button data-torch="1">點燃</button>':fu?'<button data-place="'+k+'">擺放</button>':'')+'</div>'}
   if(ks.length)h+='<div class="sub">點物品可以吃、擺放或丟掉</div>';
   if(!ks.length)h+='<div class="sub">背包空空的，去撿一些樹枝和石頭吧！</div>'}
- else if(pTab==='craft'){const lv=benchLv();h+='<div class="sub">'+(nearFire()?'在營火旁，可以烹飪':'烹飪要靠近營火')+'　・　'+(lv?'在工作台旁（Lv'+lv+'）':'進階配方要靠近工作台')+'</div>';
-  if(lv){const nx=BENCHUP[lv+1];h+='<div class="row" style="background:#eaf6ef"><img src="'+iconURL('bench')+'"><div class="m"><b>工作台 Lv'+lv+(nx?' → Lv'+(lv+1):'（最高級）')+'</b>'+(nx?'<small>'+need({need:nx})+'</small><small>升級後可以做更多東西</small>':'<small>所有配方都能做了</small>')+'</div>'+(nx?'<button data-up="1" '+(canCraft({need:nx})?'':'disabled')+'>升級</button>':'')+'</div>'}
+ else if(pTab==='craft'){const lv=benchLv(),ib=islandBenchLv();h+='<div class="sub">'+(nearFire()?'在營火旁，可以烹飪':'烹飪要靠近營火')+'　・　'+(lv?'在工作台旁（Lv'+lv+'）':ib?'工作台 Lv'+ib+'：要站在工作台旁邊才能做進階配方':'進階配方要先做一座工作台，並站在它旁邊')+'</div>';
+  if(lv){const nx=BENCHUP[lv+1];h+='<div class="row" style="background:#eaf6ef"><img src="'+iconURL('bench')+'"><div class="m"><b>工作台 Lv'+lv+(nx?' → Lv'+(lv+1):'（最高級）')+'</b>'+(nx?'<small>'+need({need:nx})+'</small><small>升級後可以做更多東西</small>':'<small>等級已達最高'+(RECIPES.some(r=>r.hidden&&!known(r.id))?'；還沒學會的隱藏配方要先學會才能做':'，所有配方都能做了')+'</small>')+'</div>'+(nx?'<button data-up="1" '+(canCraft({need:nx})?'':'disabled')+'>升級</button>':'')+'</div>'}
   for(const[gn,f]of[['基本',r=>!r.bench&&!r.fire],['工作台',r=>!!r.bench],['料理',r=>!!r.fire]]){h+='<div class="sub">【'+gn+'】</div>';
-   for(const r of RECIPES){if(!f(r)||(r.hidden&&!known(r.id)))continue;const why=recipeWhy(r);h+='<div class="row"><img src="'+iconURL(r.id)+'"><div class="m"><b>'+(r.n||nm(r.id))+(r.bench?' <small style="display:inline;color:#2c8a5a">工作台 Lv'+r.bench+'</small>':'')+'</b><small>'+need(r)+'</small><small>'+r.d+'</small></div><button data-craft="'+r.id+'" '+(why?'disabled':'')+'>'+(why==='已有'?'已有':'製作')+'</button></div>'}}
-  const hid=RECIPES.filter(r=>r.hidden&&!known(r.id)).length;if(hid)h+='<div class="sub">還有 '+hid+' 個隱藏配方：撿配方紙條、幫旅人的忙、拿到新素材就會學會</div>'}
+   for(const r of RECIPES){if(!f(r))continue;const unk=r.hidden&&!known(r.id),why=recipeWhy(r);h+='<div class="row'+(unk?' unk':'')+'" data-r="'+r.id+'"><img src="'+iconURL(r.id)+'"><div class="m"><b>'+(r.n||nm(r.id))+(r.bench?' <small style="display:inline;color:#2c8a5a">工作台 Lv'+r.bench+'</small>':'')+(r.hidden?' <small style="display:inline;color:#8a6fb0">隱藏</small>':'')+'</b><small>'+need(r)+'</small><small>'+r.d+'</small>'+(why&&why!=='已有'?'<small class="why">🔒 '+why+'</small>':'')+'</div><button data-craft="'+r.id+'" '+(why?'disabled':'')+'>'+(why==='已有'?'已有':unk?'未學會':'製作')+'</button></div>'}}
+  const hid=RECIPES.filter(r=>r.hidden&&!known(r.id)).length;if(hid)h+='<div class="sub">還有 '+hid+' 個隱藏配方還沒學會：撿配方紙條、開寶箱、撈漂流瓶、幫旅人的忙、拿到新素材（海藻、蜂蜜、椰子）就會學會</div>'}
  else if(pTab==='pets'){h+='<div class="sub">夥伴 '+WS.pets.length+' 隻　跟著你 '+followCount()+'/2</div>';
   if(!WS.pets.length)h+='<div class="row"><div class="m"><small>還沒有夥伴。白色小毛球愛吃漿果、棕色愛吃野生地瓜、粉紅色愛吃野莓；沙灘上的「'+BIRD+'」愛吃海魚。多餵幾次，就會變成好朋友！</small></div></div>';
   for(const p of WS.pets){const fol=p.follow===PID;h+='<div class="row" style="flex-wrap:wrap"><img src="'+iconURL(p.sp==='bird'?'pbird':'pf'+p.kind)+'"><div class="m"><b>'+esc(p.name)+'</b> <small style="display:inline">'+spName(p)+'・'+(fol?'跟著你':'在家')+'</small><small>親密度 '+bar(p.aff,'#ff7a9a')+' '+Math.round(p.aff)+'</small><small>飽食度 '+bar(p.full,'#f08a3c')+' '+Math.round(p.full)+'</small><small>'+(p.aff>=50?'會幫你找東西、提醒危險':p.aff>=30?'會提醒危險；親密度 50 會幫忙找東西':'多摸摸、餵食來增加親密度')+'</small></div><div class="pbtn"><button data-pf="'+p.id+'">餵食</button><button data-pp="'+p.id+'">摸摸</button><button data-pw="'+p.id+'">'+(fol?'回家':'跟隨')+'</button><button data-pn="'+p.id+'">改名</button></div></div>'}
@@ -1040,7 +1051,7 @@ const PLACED=['campfire','tent','bench','hut','box'].concat(FURN);
 const isPlaced=o=>!!o&&PLACED.includes(o.t)&&objs.indexOf(o)>=baseN;
 const objName=o=>o.t==='campfire'?'營火':o.t==='tent'?'小帳篷':o.t==='hut'?'小屋':nm(o.t);
 function costOf(o){const r=RECIPES.find(r=>r.id===o.t);const c=Object.assign({},r?r.need:{});
- if(o.t==='bench'){const lv=(o.data&&o.data.lv)||1;for(let l=2;l<=lv;l++)for(const k in BENCHUP[l])c[k]=(c[k]||0)+BENCHUP[l][k]}return c}
+ if(o.t==='bench'){const lv=benchLevelOf(o);for(let l=2;l<=lv;l++)for(const k in BENCHUP[l])c[k]=(c[k]||0)+BENCHUP[l][k]}return c}
 function refundOf(o){const c=costOf(o),out={};let mk=null;for(const k in c){const n=Math.floor(c[k]/2);if(n>0)out[k]=n;if(!mk||c[k]>c[mk])mk=k}if(mk&&!out[mk])out[mk]=1;return out}
 function dropBundle(x0,y0,items){if(!Object.keys(items).length)return false;let tx=Math.floor(x0/T),ty=Math.floor(y0/T),spot=null;
  for(let r=0;r<6&&!spot;r++)for(let dy=-r;dy<=r&&!spot;dy++)for(let dx=-r;dx<=r&&!spot;dx++){const x=tx+dx,y=ty+dy;if(x<1||y<1||x>=W-1||y>=H-1||isWater(ter[y*W+x]))continue;const gi=grid[y*W+x];if(gi<0)spot=[x,y,null];else if(objs[gi].t==='bundle')spot=[x,y,objs[gi]]}
@@ -1050,7 +1061,7 @@ function dropBundle(x0,y0,items){if(!Object.keys(items).length)return false;let 
 function giveOrDrop(items,x,y){const drop={};for(const k in items){let n=items[k];if(n<=0)continue;if(canHold(k)){give(k,n)}else{drop[k]=n}}
  if(dropBundle(x,y,drop))say('背包放不下的東西裝成小包裹放在地上了，走過去就能撿起來');}
 let MV=null,MG=null,dlgKind=null;
-function openManage(o){if(!isPlaced(o)||G.mode!=='play')return;MG=o;G.mode='manage';$('mgTitle').textContent=objName(o)+(o.t==='bench'?' Lv'+((o.data&&o.data.lv)||1):'');
+function openManage(o){if(!isPlaced(o)||G.mode!=='play')return;MG=o;G.mode='manage';$('mgTitle').textContent=objName(o)+(o.t==='bench'?' Lv'+benchLevelOf(o):'');
  const res=o.t==='hut'&&hutRes(o);$('mgNote').textContent=res?res.name+'住在這間小屋裡，可以搬家，但不能拆除喔':'';$('mgDem').disabled=!!res;$('manage').classList.remove('hide');sfx.pick()}
 function closeManage(){$('manage').classList.add('hide');MG=null;if(G.mode==='manage')G.mode='play'}
 function showDlg(kind,title,text,okLabel){dlgKind=kind;G.mode='dlg';$('cfTitle').textContent=title;$('cfText').textContent=text;$('cfOk').textContent=okLabel||'確定';$('confirm').classList.remove('hide')}
